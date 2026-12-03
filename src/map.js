@@ -1,5 +1,6 @@
 /* =========================================================
-   Карта: 12 панелей бумаги (4 × 3) раскладываются при прокрутке.
+   Карта: официальная карта Леониды на 12 панелях бумаги (3 × 4)
+   раскладывается при прокрутке.
    A — разворот колонок, B — разворот рядов, C — наклон в «макет»
    с тилт-шифт размытием и метками регионов. Нажатие открывает
    полноэкранную карту в 4K (viewer.js).
@@ -7,7 +8,7 @@
 const MapView = (() => {
   const sec = $('#map'), sticky = $('#mapSticky'), copy = $('#mapCopy'), stage = $('#mapStage'), tilt = $('#mapTilt'), shift = $('#mapShift'),
         cover = $('#mapCover'), pinsBox = $('#mapPins'), blurT = $('#blurTop'), blurB = $('#blurBot'), hintEl = $('#mapHint');
-  const COLS = 4, ROWS = 3;
+  const COLS = 3, ROWS = 4;
   let W = 1, H = 1, mw = 0, mh = 0, pw = 0, ph = 0, narrow = false, pinsShown = false, copyH = 0;
 
   /* панели: колонка содержит цепочку рядов и следующую колонку (шарниры вложены) */
@@ -27,7 +28,7 @@ const MapView = (() => {
   }
   const faces = rows.map(rs => rs.map(r => r.firstElementChild));
   const flat = document.createElement('div'); flat.className = 'map-flat'; shift.insertBefore(flat, cover);
-  let isFlat = null;
+  let isFlat = null, warmed = '';
 
   /* метки регионов */
   const pins = REGIONS.map((g, i) => {
@@ -60,14 +61,16 @@ const MapView = (() => {
     copyH = copy.offsetHeight;
     sticky.style.setProperty('--copy-h', copyH + 'px');
     const avail = H - navH() - H * .04 - copyH - 70;
-    mw = Math.floor(Math.min(W * (narrow ? .92 : .84), avail * 4 / 3, 1180) / 4) * 4;
-    mh = mw * 3 / 4; pw = mw / 4; ph = mh / 3;
+    mw = Math.floor(Math.min(W * (narrow ? .92 : .84), avail * MAP_AR, 900) / COLS) * COLS;
+    mh = Math.round(mw / MAP_AR); pw = mw / COLS; ph = mh / ROWS;
     stage.style.setProperty('--mw', mw + 'px'); stage.style.setProperty('--mh', mh + 'px');
     stage.style.setProperty('--pw', pw + 'px'); stage.style.setProperty('--ph', ph + 'px');
     Loop.mark(render);
   }
 
   const deg = Math.PI / 180;
+  /* видимая длина «гармошки» из n панелей, где каждая вторая повёрнута (cos угла = c) */
+  function span(n, p, c){ let x = 0, hi = 0; for (let i = 0; i < n; i++) { x += i % 2 ? p * c : p; hi = Math.max(hi, x); } return hi; }
   function render(){
     const r = sec.getBoundingClientRect();
     if (r.bottom <= 0 || r.top >= H) return;
@@ -84,14 +87,14 @@ const MapView = (() => {
       for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) faces[c][k].style.setProperty('--sh', ((c % 2 ? sc : 0) + (k % 2 ? sr : 0)).toFixed(3));
     }
     /* центрирование: ширина и высота видимой части сложенной карты */
-    const wNow = cc < 0 ? pw * (2 + cc) : pw * (2 + 2 * cc), hNow = ph * (2 + cr);
+    const wNow = span(COLS, pw, cc), hNow = span(ROWS, ph, cr);
     shift.style.transform = `translate3d(${((mw - wNow) / 2).toFixed(2)}px,${((mh - hNow) / 2).toFixed(2)}px,0)`;
     cover.style.opacity = (1 - sstep(0, .14, A)).toFixed(3);
     cover.style.transform = `translateZ(${(16 + 40 * A).toFixed(1)}px)`;
     cover.style.visibility = A > .15 ? 'hidden' : '';
     /* наклон в макет */
-    const pack = 1 - A, s = (1 + .45 * pack) * (1 + .3 * C);
-    const T = narrow ? 36 : 50, rx = 14 * pack + T * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
+    const pack = 1 - A, s = (1 + .45 * pack) * (1 + (narrow ? .3 : .4) * C);
+    const T = narrow ? 34 : 44, rx = 14 * pack + T * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
     tilt.style.transform = `translateY(${(-(narrow ? copyH * .5 + H * .07 : copyH * .6) * C).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
     tilt.style.setProperty('--tilt', (T * C - oy.x * 4 * C).toFixed(2) + 'deg');
     blurT.style.opacity = blurB.style.opacity = C.toFixed(3);
@@ -100,6 +103,7 @@ const MapView = (() => {
     hintEl.style.opacity = C > .95 ? '1' : '0';
     hintEl.style.pointerEvents = C > .95 ? 'auto' : 'none';
     stage.classList.toggle('tilted', C > .6);
+    if (C > .2 && warmed !== Theme.current) { warmed = Theme.current; MapImg.get(warmed, 'xl').catch(() => {}); }
     showPins(C > .6);
   }
 
@@ -108,7 +112,7 @@ const MapView = (() => {
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
   Frame.add(render);
   /* текстура рельефа готовится в фоне и не задерживает загрузку */
-  const setTexture = t => MapImg.get(t).then(url => { if (t !== Theme.current) return; stage.style.setProperty('--map-img', `url("${url}")`); stage.classList.add('ready'); }, e => console.error(e));
+  const setTexture = t => MapImg.get(t, 's').then(url => { if (t !== Theme.current) return; stage.style.setProperty('--map-img', `url("${url}")`); stage.classList.add('ready'); }, e => console.error(e));
   const startTexture = () => setTexture(Theme.current);
   Theme.on(setTexture);
   /* карта целиком: кнопка в подсказке или нажатие на разложенную карту */

@@ -4,8 +4,11 @@
    ========================================================= */
 const byId = Object.fromEntries(CH.map(c => [c.id, c]));
 /* фото персонажей: файлы из img/characters подключаются при сборке (build.py) */
-const photo = id => PHOTOS[id] || '';
-const faceIcon = c => photo(c.id) ? `<i class="ph" aria-hidden="true" style="background-image:url('${photo(c.id)}')">${c.ini}</i>` : `<i aria-hidden="true">${c.ini}</i>`;
+const picURL = {};
+const pic = (set, id, k) => set[id] ? (picURL[k + id] || (picURL[k + id] = b64url(set[id], 'image/jpeg'))) : '';
+const photo = id => pic(PHOTOS, id, 'p');
+const face = id => pic(FACES, id, 'f') || photo(id);
+const faceIcon = c => face(c.id) ? `<i class="ph" aria-hidden="true" style="background-image:url('${face(c.id)}')">${c.ini}</i>` : `<i aria-hidden="true">${c.ini}</i>`;
 let progress = 3;
 try { const v = localStorage.getItem('vs_progress'); if (v !== null && /^[0-3]$/.test(v)) progress = +v; } catch (_) {}
 

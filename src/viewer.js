@@ -3,7 +3,7 @@
    масштаб колесом, щипком и двойным касанием, метки регионов.
    ========================================================= */
 const Viewer = (() => {
-  const mv = $('#mv'), port = $('#mvPort'), map = $('#mvMap'), img = $('#mvImg'), pinsBox = $('#mvPins'), tip = $('#mvTip');
+  const mv = $('#mv'), port = $('#mvPort'), img = $('#mvImg'), map = img, pinsBox = $('#mvPins'), tip = $('#mvTip');
   let VW = 1, VH = 1, bw = 1, bh = 1, maxS = 4, isOpen = false, lastFocus = null, shown = '';
   const minS = 1, st = {x: 0, y: 0, s: 1};
 
@@ -52,11 +52,12 @@ const Viewer = (() => {
 
   function layout(reset){
     VW = port.clientWidth || innerWidth; VH = port.clientHeight || innerHeight;
-    bw = Math.min(VW, VH * 4 / 3); bh = bw * 3 / 4;
+    bw = Math.min(VW, VH * MAP_AR); bh = bw / MAP_AR;
     map.style.width = bw + 'px'; map.style.height = bh + 'px';
-    maxS = Math.max(3, 3840 / bw * 1.2);
+    /* предел — чуть больше родного разрешения 4K-карты */
+    maxS = Math.max(4, MAP_W / bw * 1.25 / Math.min(devicePixelRatio || 1, 2));
     if (reset) {
-      const s = clampS(Math.min(VW / (bw * .6), VH / bh));
+      const s = 1;
       const [x0, x1, y0, y1] = bounds(s);
       stopAll(); st.s = s; st.x = clamp(VW / 2 - bw * s * .5, x0, x1); st.y = clamp(VH / 2 - bh * s * .5, y0, y1);
     }
@@ -121,8 +122,9 @@ const Viewer = (() => {
   $('#mvIn').addEventListener('click', () => zoomBy(1.8));
   $('#mvOut').addEventListener('click', () => zoomBy(1 / 1.8));
   $('#mvX').addEventListener('click', () => close());
-  mv.addEventListener('keydown', e => {
-    if ($('#sheetRoot').classList.contains('on')) return;
+  /* клавиши работают, даже если фокус ушёл с кнопок (после касания карты) */
+  document.addEventListener('keydown', e => {
+    if (!isOpen || $('#sheetRoot').classList.contains('on')) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key === '+' || e.key === '=') zoomBy(1.6);
     else if (e.key === '-' || e.key === '_') zoomBy(1 / 1.6);
@@ -132,13 +134,20 @@ const Viewer = (() => {
       const [x0, x1, y0, y1] = bounds(st.s); anim(clamp(st.x + dx, x0, x1), clamp(st.y + dy, y0, y1), st.s, {response: .4});
     } else if (e.key === 'Tab') {
       const f = $$('button', mv).filter(b => b.offsetParent !== null), i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i < 0 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
     }
   });
 
+  /* сначала мгновенно — уже готовая малая текстура, затем подменяется декодированной 4K */
+  let xlShown = '';
   function showImg(){
     const t = Theme.current;
-    MapImg.get(t).then(url => { if (Theme.current === t && shown !== url) { shown = url; img.src = url; } }, e => console.error(e));
+    const put = (url, xl) => {
+      if (Theme.current !== t || shown === url || (!xl && xlShown === t)) return;
+      shown = url; xlShown = xl ? t : ''; img.src = url;
+    };
+    MapImg.get(t, 's').then(url => put(url, false), e => console.error(e));
+    MapImg.get(t, 'xl').then(url => put(url, true), e => console.error(e));
   }
   Theme.on(() => { if (isOpen) showImg(); });
   addEventListener('resize', () => { if (isOpen) { layout(false); settle(); } });

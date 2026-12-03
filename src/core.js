@@ -10,6 +10,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
 if (reduced) document.documentElement.classList.add('reduced');
 const roman = ['0', 'I', 'II', 'III'];
+/* встроенные в файл картинки (base64) превращаются в лёгкие blob:-ссылки */
+function b64url(b64, type){
+  const bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+  for (let i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([u8], {type}));
+}
 
 /* Пружина: два параметра — демпфирование (1 — без перелёта) и отклик (сек.) */
 const Loop = {

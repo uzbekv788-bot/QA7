@@ -9,19 +9,23 @@ read = lambda name: (SRC / name).read_text(encoding='utf-8')
 css = read('styles.css') + '\n' + read('styles2.css') + '\n' + read('vice.css')
 body = read('body.html').replace('<!--CHAPTERS-->', read('chapters.html'))
 import json, base64
-photo_dir = ROOT / 'img' / 'characters'
-photos = {}
-if photo_dir.is_dir():
-    for f in sorted(photo_dir.iterdir()):
-        if f.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp', '.avif'):
-            photos[f.stem] = f'img/characters/{f.name}'
-js = 'const PHOTOS = ' + json.dumps(photos, ensure_ascii=False) + ';\n' + '\n'.join(read(n) for n in ['characters.js', 'data.js', 'art.js', 'core.js', 'theme.js', 'worlds.js', 'mapgen.js', 'map.js', 'viewer.js', 'ui.js'])
+b64 = lambda f: base64.b64encode(Path(f).read_bytes()).decode()
 
-# 4K-карты (src/map-light.webp, src/map-vice.webp) встраиваются после основного скрипта:
-# страница и загрузчик стартуют сразу, карта декодируется в фоне
+# Портреты персонажей (официальные арты Rockstar Games, img/characters/) встраиваются в файл,
+# чтобы сайт работал и без папки img: карточка — <id>.jpg, кружок с лицом — face/<id>.jpg
+def pics(d):
+    return {f.stem: b64(f) for f in sorted(d.iterdir()) if f.suffix.lower() in ('.jpg', '.jpeg')} if d.is_dir() else {}
+photo_dir = ROOT / 'img' / 'characters'
+photos, faces = pics(photo_dir), pics(photo_dir / 'face')
+js = ('const PHOTOS = ' + json.dumps(photos) + ';\nconst FACES = ' + json.dumps(faces) + ';\n'
+      + '\n'.join(read(n) for n in ['characters.js', 'data.js', 'art.js', 'core.js', 'theme.js', 'worlds.js', 'mapgen.js', 'map.js', 'viewer.js', 'ui.js']))
+
+# Официальная карта Леониды (Rockstar Games): малая текстура для складной карты
+# и 4K (3840×5356) для полноэкранного просмотра, в дневном и ночном вариантах.
+# Встраиваются после основного скрипта — страница стартует сразу, карта декодируется в фоне.
 maps = '\n'.join(
-    f'<script type="text/plain" id="{el}">{base64.b64encode((SRC / f).read_bytes()).decode()}</script>'
-    for el, f in (('mapLight', 'map-light.webp'), ('mapVice', 'map-vice.webp')))
+    f'<script type="text/plain" id="{el}">{b64(SRC / f)}</script>'
+    for el, f in (('mapLightS', 'map-light-s.webp'), ('mapViceS', 'map-vice-s.webp'), ('mapLight', 'map-light.webp'), ('mapVice', 'map-vice.webp')))
 
 html = f'''<!DOCTYPE html>
 <html lang="ru">

@@ -92,14 +92,14 @@ html.vice .map-sticky{background:radial-gradient(ellipse at 50% 55%,#2c0f4c 0%,#
 html.vice .map-sticky::before{content:"";position:absolute;left:-40%;right:-40%;bottom:-6%;height:58%;pointer-events:none;opacity:.5;
   background:repeating-linear-gradient(90deg,rgba(255,60,172,.45) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(255,60,172,.45) 0 1px,transparent 1px 56px);
   transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
-html.vice .map-flat,html.vice .face-f{background-color:#140a30}
+html.vice .map-flat,html.vice .face-f{background-color:#1f0758}
 html.vice .face-b{background:#221137 repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.03) 10px 11px)}
 html.vice .map-cover{background:linear-gradient(160deg,#ff3cac,#7d2ae8)}
 html.vice .pin-label{background:rgba(22,9,44,.84);color:#fff;box-shadow:0 0 0 1px rgba(255,60,172,.5),0 8px 24px rgba(0,0,0,.4),0 0 18px rgba(255,60,172,.3)}
 html.vice .pin-stem{background:linear-gradient(#ff8fd8,rgba(255,143,216,.2))}
 html.vice .pin-dot{box-shadow:0 0 0 3px #ff3cac,0 0 14px #ff3cac}
 html.vice .map-hint{background:rgba(22,9,44,.78);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,60,172,.38)}
-html.vice .mv{background:#0a061e}
+html.vice .mv{background:#1f0758}
 html.vice .mv-title,html.vice .mv-tools button{background:rgba(26,11,46,.82);color:#fdf0ff;box-shadow:0 0 0 1px rgba(255,60,172,.38),0 8px 30px rgba(0,0,0,.45)}
 
 @media (prefers-reduced-transparency:reduce){

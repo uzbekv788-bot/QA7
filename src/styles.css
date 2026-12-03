@@ -13,7 +13,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 html.sheet-open{overflow:hidden;background:#000}
-body{margin:0;color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;color:var(--ink);font:400 17px/1.5 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 #app{background:var(--bg);transform-origin:50% 50%}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
