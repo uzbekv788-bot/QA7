@@ -1,0 +1,181 @@
+<canvas id="loader" aria-hidden="true"></canvas>
+<div id="loader-label" role="status" aria-live="polite">Загружаем Леониду · 0 из 6</div>
+
+<nav class="nav" id="nav" data-theme="light" aria-label="Основная навигация">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Истории Леониды — в начало">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z"/></svg>
+      Истории Леониды
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#duo">Герои</a>
+      <a href="#story">Сюжет</a>
+      <a href="#characters">Персонажи</a>
+      <a href="#map">Карта</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+  </div>
+</nav>
+
+<div class="w-dots" id="wDots" role="group" aria-label="Миры"></div>
+
+<div id="app">
+  <section id="worlds" aria-label="Вступление и главы">
+    <span id="top"></span>
+    <div class="w-sticky" id="wSticky">
+      <svg class="star-edge" id="starEdge" viewBox="-1 -1 2 2" aria-hidden="true"><path id="starPath"/></svg>
+      <div class="enter-hint" id="enterHint">Листайте, чтобы войти</div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===== Вступление ===== -->
+    <section class="sec" id="intro">
+      <div class="wrap">
+        <div class="narrow statement">
+          <span class="eyebrow reveal">Добро пожаловать в Леониду</span>
+          <h2 class="h2 reveal">Солнце, неон и <span class="grad">деньги</span>, которых всегда мало.</h2>
+          <p class="reveal">Леонида — солнечный штат пляжей и болот с аллигаторами, выцветших курортных городков, бесконечных шоссе, яхт, стрип-клубов и соцсетей, в которых каждый второй — звезда собственного шоу. А в центре всего — <strong>Вайс-Сити</strong>, город неона и больших денег, у которых редко бывает чистое происхождение.</p>
+          <p class="reveal">В этом раю двое — <strong>Джейсон Дюваль</strong> и <strong>Люсия Каминос</strong> — пытаются вырваться из мелкого криминала и наконец пожить по-человечески. Ниже — вся их история с самого начала и до последней минуты третьей главы.</p>
+        </div>
+        <div class="stats">
+          <div class="stat reveal" style="--i:0"><b data-count="3">3</b><span>главы и пролог</span></div>
+          <div class="stat reveal" style="--i:1"><b data-count="62">62</b><span>миссии в пересказе</span></div>
+          <div class="stat reveal" style="--i:2"><b data-count="28">28</b><span>персонажей с биографиями</span></div>
+          <div class="stat reveal" style="--i:3"><b data-count="6">6</b><span>регионов штата</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Дуэт ===== -->
+    <section class="sec sec-alt" id="duo">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow reveal">Двое против Леониды</span>
+          <h2 class="h2 reveal">Бонни и Клайд.<br>Только солнечнее.</h2>
+          <p class="lead reveal">Бывший солдат, который хочет спокойной жизни, и бывшая заключённая, которая больше не может позволить себе ошибок.</p>
+        </div>
+        <div class="duo">
+          <article class="tile j reveal">
+            <span class="glyph" aria-hidden="true">J</span>
+            <span class="eyebrow">Протагонист · Леонида-Кис</span>
+            <h3 class="h3">Джейсон Дюваль</h3>
+            <p>Вырос среди аферистов и мошенников, пытался сбежать от трудной юности в армию — а после службы осел на Кис и занялся тем, что умеет лучше всего: работой на местных наркокурьеров. Он хочет лёгкой жизни. Жизнь с этим не согласна.</p>
+            <div class="chips"><span class="chip">Бывший военный</span><span class="chip">Пилот гидроплана</span><span class="chip">Ки-Ленто</span></div>
+            <button class="btn btn-glass" data-open="jason">Открыть досье <span class="chev">›</span></button>
+          </article>
+          <article class="tile l reveal" style="--i:1">
+            <span class="glyph" aria-hidden="true">L</span>
+            <span class="eyebrow">Протагонистка · Либерти-Сити → Леонида</span>
+            <h3 class="h3">Люсия Каминос</h3>
+            <p>Отец научил её драться, едва она начала ходить, — и с тех пор жизнь бьёт её без перерыва. Драка за семью привела её за решётку, выйти помогла удача. Урок усвоен: отныне только умные ходы — ради хорошей жизни, о которой мечтает её мама.</p>
+            <div class="chips"><span class="chip">Боец с детства</span><span class="chip">Досрочно освобождена</span><span class="chip">Под надзором</span></div>
+            <button class="btn btn-glass" data-open="lucia">Открыть досье <span class="chev">›</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Сюжет ===== -->
+    <section class="sec" id="story">
+      <div class="wrap">
+        <div class="narrow">
+          <span class="eyebrow reveal">Сюжет · Пролог — Глава 3</span>
+          <h2 class="h2 reveal">История, глава за главой.</h2>
+          <p class="lead reveal">Пересказ основной сюжетной линии и полный список миссий каждой главы. Всё, что происходит после финала третьей главы, здесь намеренно не упоминается.</p>
+        </div>
+        <div class="shield reveal" role="group" aria-label="Защита от спойлеров">
+          <div class="shield-t"><b>Защита от спойлеров</b><span>Отметьте, докуда прошли, — остальное скроется.</span></div>
+          <div class="seg" id="seg">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button data-p="0" aria-pressed="false">Не начинал</button>
+            <button data-p="1" aria-pressed="false">Глава 1</button>
+            <button data-p="2" aria-pressed="false">Глава 2</button>
+            <button data-p="3" aria-pressed="true">Глава 3</button>
+          </div>
+        </div>
+        <!--CHAPTERS-->
+      </div>
+    </section>
+
+    <!-- ===== Персонажи ===== -->
+    <section class="sec sec-alt" id="characters">
+      <div class="wrap">
+        <span class="eyebrow reveal">Персонажи и биографии</span>
+        <h2 class="h2 reveal">Кто есть кто в Леониде.</h2>
+        <p class="lead reveal">28 героев, союзников и случайных попутчиков, которых пара встречает до конца третьей главы. Нажмите на карточку, чтобы открыть досье.</p>
+        <div class="filters" id="filters" role="group" aria-label="Фильтр персонажей">
+          <button data-f="all" aria-pressed="true">Все</button>
+          <button data-f="main" aria-pressed="false">Главные</button>
+          <button data-f="1" aria-pressed="false">Глава 1</button>
+          <button data-f="2" aria-pressed="false">Глава 2</button>
+          <button data-f="3" aria-pressed="false">Глава 3</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Карта ===== -->
+    <section id="map" aria-label="Карта Леониды">
+      <div class="map-sticky" id="mapSticky">
+        <div class="map-copy" id="mapCopy">
+          <span class="eyebrow">Карта штата</span>
+          <h2 class="h2">Разверните Леониду.</h2>
+          <p class="lead">Шесть регионов, где разворачиваются первые три главы. Листайте — карта раскроется и превратится в макет.</p>
+        </div>
+        <div class="map-stage" id="mapStage">
+          <div class="map-tilt" id="mapTilt">
+            <div class="map-shift" id="mapShift">
+              <div class="map-cover" id="mapCover">
+                <small>Туристическая карта</small>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.8l2.9 6.6 7.2.6-5.5 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L1.9 9l7.2-.6z"/></svg>
+                <b>Штат<br>Леонида</b>
+              </div>
+            </div>
+            <div class="map-pins" id="mapPins"></div>
+          </div>
+        </div>
+        <div class="tilt-blur top" id="blurTop"></div>
+        <div class="tilt-blur bot" id="blurBot"></div>
+        <div class="map-hint" id="mapHint">Нажмите на метку, чтобы узнать о регионе</div>
+      </div>
+    </section>
+
+    <!-- ===== Места ===== -->
+    <section class="sec" id="spots">
+      <div class="wrap">
+        <span class="eyebrow reveal">Ключевые места</span>
+        <h2 class="h2 reveal" style="margin-bottom:48px">Где всё происходит.</h2>
+        <div class="spots">
+          <div class="spot reveal"><small>Глава 1 · Хэмлет</small><b>Исправительное учреждение Хэмлет</b><span>Здесь Люсия отбывает срок в начале игры.</span></div>
+          <div class="spot reveal" style="--i:1"><small>Глава 1 · Кис</small><b>Rusty Anchor</b><span>Бар, где празднуют освобождение Люсии и знакомятся с Маттиа.</span></div>
+          <div class="spot reveal" style="--i:2"><small>Глава 1 · Грассриверс</small><b>Визит-центр Грассриверс</b><span>Камера хранения с той самой сумкой.</span></div>
+          <div class="spot reveal" style="--i:3"><small>Глава 2 · Порт-Геллхорн</small><b>Мотель «Старлет»</b><span>Временное убежище после побега из больницы.</span></div>
+          <div class="spot reveal"><small>Глава 2 · Порт-Геллхорн</small><b>Delights</b><span>Стрип-клуб, где работает Вики, — и сейф её босса.</span></div>
+          <div class="spot reveal" style="--i:1"><small>Глава 2 · Округ Келли</small><b>Thrillbilly Mud Club</b><span>Грязь, эндуро и команда Билли.</span></div>
+          <div class="spot reveal" style="--i:2"><small>Глава 3 · Кросстаун</small><b>Jack of Hearts</b><span>Стрип-клуб Буби Айка и штаб Only Raw Records.</span></div>
+          <div class="spot reveal" style="--i:3"><small>Глава 3 · Текеста</small><b>Sinfrontera National Bank</b><span>Банк, где картель хранит свои секреты.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="Разделы"><a href="#duo">Герои</a><a href="#story">Сюжет</a><a href="#characters">Персонажи</a><a href="#map">Карта</a><a href="#top">Наверх</a></nav>
+      <div>
+        <p>Неофициальный фан-проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Grand Theft Auto, названия персонажей и мест принадлежат их правообладателям. Все иллюстрации и карта нарисованы для этого сайта.</p>
+        <p>Пересказ составлен по открытым прохождениям, вышедшим после релиза игры 19 ноября 2026 года. Названия и порядок некоторых миссий в разных источниках расходятся. Спойлеры — строго до конца третьей главы.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="sheet-root" id="sheetRoot" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" tabindex="-1" data-native-scroll>
+    <div class="sheet-grab" id="sheetGrab"><span class="handle"></span></div>
+    <button class="sheet-x" id="sheetX" aria-label="Закрыть">✕</button>
+    <div class="sheet-scroll" id="sheetScroll"><div id="sheetContent"></div></div>
+  </div>
+</div>
