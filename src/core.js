@@ -114,19 +114,19 @@ const Loader = (() => {
     const far = Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y));
     fade.to(0);
     need = far / starIn() * 1.02;
-    hole.x = R; hole.to(need * 1.3, {damping: 1, response: .8});
+    hole.x = R; hole.to(need * 1.3, {damping: 1, response: .7});
   }
   function finish(){ if (finished) return; finished = true; cv.remove(); label.remove(); resolveDone(); }
   const steps = new Set(); let queue = 0, lastFill = 0, timer = 0;
   function pump(){
     if (timer || !queue) return;
-    const wait = Math.max(0, lastFill + 130 - performance.now());
+    const wait = Math.max(0, lastFill + 85 - performance.now());
     timer = setTimeout(() => {
       timer = 0; queue--; lastFill = performance.now();
       done = Math.min(6, done + 1);
       label.textContent = `Загружаем Леониду · ${done} из 6`;
       fills[done - 1].to(1, {force: true});
-      if (done === 6) setTimeout(exit, reduced ? 100 : 380); else pump();
+      if (done === 6) setTimeout(exit, reduced ? 80 : 240); else pump();
     }, wait);
   }
   addEventListener('resize', () => { if (!finished) size(); });
@@ -149,11 +149,13 @@ const scroller = (() => {
   const on = finePointer && !reduced;
   let target = scrollY, current = scrollY, running = false, locked = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
-  const step = () => {
-    current += (target - current) * .1;
+  let lastT = 0;
+  const step = now => {
+    const dt = lastT ? Math.min(50, now - lastT) : 16.7; lastT = now;
+    current += (target - current) * (1 - Math.pow(.89, dt / 16.67));
     if (Math.abs(target - current) < .4) { current = target; running = false; }
     window.scrollTo({top: current, behavior: 'instant'});
-    if (running) requestAnimationFrame(step);
+    if (running) requestAnimationFrame(step); else lastT = 0;
   };
   const start = () => { if (!running) { running = true; current = scrollY; requestAnimationFrame(step); } };
   const stop = () => { running = false; target = current = scrollY; };

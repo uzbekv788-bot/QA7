@@ -174,10 +174,9 @@ const Worlds = (() => {
     if (!top) { edge.style.opacity = '0'; hint.style.opacity = '0'; return; }
 
     /* звезда: дышит в покое, раскрывается по прокрутке */
-    const breathe = p === 0 ? Math.sin(performance.now() / 1000 * 2.2) * .06 : 0;
     const far = Math.max(Math.hypot(sx, sy), Math.hypot(W - sx, sy), Math.hypot(sx, H - sy), Math.hypot(W - sx, H - sy));
     const Rmax = far / IN * 1.03;
-    const R = R0 * (1 + breathe) + (Rmax - R0) * Math.pow(p, 2.2);
+    const R = R0 + (Rmax - R0) * Math.pow(p, 2.2);
     const rot = -Math.PI / 2 + (-18 + 30 * p) * Math.PI / 180;
     const pts = starPoly(sx, sy, R, rot);
     top.el.style.clipPath = `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
@@ -189,7 +188,6 @@ const Worlds = (() => {
     hint.style.opacity = (1 - sstep(0, .06, p)).toFixed(3);
     hint.style.color = base.dark ? 'rgba(255,255,255,.85)' : '';
     hint.style.transform = `translate(${sx.toFixed(1)}px,${(sy + R + 14).toFixed(1)}px) translate(-50%,0)`;
-    if (p === 0) Loop.mark(render);
   }
 
   layout();

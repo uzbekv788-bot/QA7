@@ -8,7 +8,14 @@ read = lambda name: (SRC / name).read_text(encoding='utf-8')
 
 css = read('styles.css') + '\n' + read('styles2.css')
 body = read('body.html').replace('<!--CHAPTERS-->', read('chapters.html'))
-js = '\n'.join(read(n) for n in ['characters.js', 'data.js', 'art.js', 'core.js', 'worlds.js', 'mapgen.js', 'map.js', 'ui.js'])
+import json
+photo_dir = ROOT / 'img' / 'characters'
+photos = {}
+if photo_dir.is_dir():
+    for f in sorted(photo_dir.iterdir()):
+        if f.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp', '.avif'):
+            photos[f.stem] = f'img/characters/{f.name}'
+js = 'const PHOTOS = ' + json.dumps(photos, ensure_ascii=False) + ';\n' + '\n'.join(read(n) for n in ['characters.js', 'data.js', 'art.js', 'core.js', 'worlds.js', 'mapgen.js', 'map.js', 'ui.js'])
 
 html = f'''<!DOCTYPE html>
 <html lang="ru">

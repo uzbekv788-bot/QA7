@@ -229,7 +229,7 @@ section.sec{position:relative;padding:clamp(90px,12vw,150px) 0}
 .card[hidden]{display:none}
 .card-art{position:relative;aspect-ratio:1/1;background:linear-gradient(150deg,var(--a),var(--b));display:flex;align-items:flex-end;padding:16px}
 .card-ini{font-size:72px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:rgba(255,255,255,.95)}
-.card-tag{position:absolute;top:12px;right:12px;height:24px;padding:0 10px;display:flex;align-items:center;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;color:#fff;background:rgba(0,0,0,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card-tag{position:absolute;top:12px;right:12px;height:24px;padding:0 10px;display:flex;align-items:center;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;color:#fff;background:rgba(0,0,0,.26)}
 .card-star{position:absolute;top:12px;left:12px;height:24px;padding:0 10px;display:flex;align-items:center;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;background:#fff;color:var(--ink)}
 .card-body{padding:14px 16px 18px}
 .card-body h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
@@ -246,8 +246,8 @@ section.sec{position:relative;padding:clamp(90px,12vw,150px) 0}
 .map-copy{position:absolute;z-index:6;left:0;right:0;top:calc(var(--nav-h) + 4vh);text-align:center;padding:0 22px;will-change:opacity,transform}
 .map-copy .lead{margin:12px auto 0;max-width:560px;font-size:clamp(17px,1.6vw,21px)}
 .map-stage{position:absolute;left:50%;top:calc(var(--nav-h) + 4vh + var(--copy-h,150px) + (100% - var(--nav-h) - 4vh - var(--copy-h,150px)) / 2);width:var(--mw);height:var(--mh);margin:calc(var(--mh) / -2) 0 0 calc(var(--mw) / -2);perspective:2200px;perspective-origin:50% 30%}
-.map-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.map-shift{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;will-change:transform}
+.map-tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.map-shift{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d}
 .col{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transform-origin:0 50%}
 .col>.col{left:100%}
 .row{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 0}
@@ -263,7 +263,7 @@ section.sec{position:relative;padding:clamp(90px,12vw,150px) 0}
 .map-cover svg{width:34%;height:auto}
 .map-pins{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .pin{position:absolute;left:var(--px);top:var(--py);transform-style:preserve-3d;pointer-events:auto}
-.pin-in{position:absolute;left:0;bottom:0;transform-origin:50% 100%;transform:translateX(-50%) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--ps,0));display:flex;flex-direction:column;align-items:center}
+.pin-in{position:absolute;left:0;bottom:0;transform-origin:var(--ox,50%) 100%;transform:translateX(var(--ax,-50%)) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--ps,0));display:flex;flex-direction:column;align-items:center}
 .pin-label{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 6px;border-radius:999px;white-space:nowrap;font-size:13px;font-weight:600;letter-spacing:-.01em;
   background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .1s ease-out}
 .pin-label:active{transform:scale(.95)}
@@ -357,7 +357,18 @@ footer nav a:hover{text-decoration:underline}
   .m-n{width:34px;height:34px;font-size:13px}
   .m+.m::before{left:62px}
   .sh-hero{padding:52px 20px 22px}.sh-body{padding:6px 20px 34px}
-  .pin-label{height:28px;font-size:12px}
+  .pin-label{height:24px;padding:0 9px 0 4px;gap:5px;font-size:11px}
+  .pin-label i{width:15px;height:15px}
+  .pin-stem{height:var(--st,16px)}
+  /* на телефоне метки разводятся, чтобы не перекрывать друг друга */
+  .pin[data-region=amb]{--ax:-12px;--ox:12px;--st:36px}
+  .pin[data-region=grass],.pin[data-region=keys]{--ax:calc(-100% + 12px);--ox:calc(100% - 12px)}
+  .pin[data-region=vc]{--st:24px}
+  .pin[data-region=amb] .pin-in{align-items:flex-start}
+  .pin[data-region=amb] .pin-stem{margin-left:11px}.pin[data-region=amb] .pin-dot{margin-left:7px}
+  .pin[data-region=grass] .pin-in,.pin[data-region=keys] .pin-in{align-items:flex-end}
+  .pin[data-region=grass] .pin-stem,.pin[data-region=keys] .pin-stem{margin-right:11px}
+  .pin[data-region=grass] .pin-dot,.pin[data-region=keys] .pin-dot{margin-right:7px}
 }
 /* Доступность */
 @media (prefers-reduced-motion:reduce){
@@ -386,6 +397,19 @@ html{scrollbar-gutter:stable}
   .w-copy .lead{font-size:16px;margin-top:10px}
   .w-copy .acts{margin-top:14px}
 }
+/* Карта: цельный лист после разворота, мягкое появление текстуры */
+.map-flat{position:absolute;left:0;top:0;width:var(--mw);height:var(--mh);display:none;background-color:#9fd3dc;background-image:var(--map-img);background-size:100% 100%;background-repeat:no-repeat;box-shadow:0 40px 80px -30px rgba(20,60,80,.45)}
+.map-stage .face-f,.map-flat{transition:background-color .6s}
+.map-stage:not(.ready) .face-f,.map-stage:not(.ready) .map-flat{background-image:none}
+@media (hover:none),(max-width:820px){.tilt-blur{display:none}}
+/* Фото персонажей (если положить файлы в img/characters) */
+.card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.card-art.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
+.card-art.has-photo .card-ini{display:none}
+.card-art.has-photo>span{z-index:1}
+.sh-hero.has-photo{min-height:min(52vh,380px);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62)),var(--ph) 50% 22%/cover,linear-gradient(150deg,var(--a),var(--b))}
+.sh-hero.has-photo .ini{display:none}
+.face i.ph{background-size:cover;background-position:50% 25%;color:transparent}
 
 </style>
 </head>
@@ -498,10 +522,10 @@ html{scrollbar-gutter:stable}
           <div class="ch-body"><div class="ch-content">
             <div class="ch-grid">
               <div class="prose reveal">
-                <p>Джейсон Дюваль вырос среди аферистов и жуликов — другого примера перед глазами просто не было. Чтобы сбежать от этой жизни и от собственной бурной юности, он ушёл в армию. Но после службы прошлое догнало его: Джейсон оказался на <strong>Леонида-Кис</strong> и вернулся к тому, что умеет, — работе на местных наркокурьеров.</p>
+                <p>Джейсон Дюваль вырос среди аферистов и жуликов — другого примера перед глазами просто не было. Чтобы сбежать от этой жизни и от собственной бурной юности, он ушёл в армию. Но после службы прошлое догнало его: Джейсон оказался на <strong>Леонида-Кис</strong> и вернулся к тому, что умеет, — к работе на местных наркокурьеров.</p>
                 <p>Его покровитель — <strong>Брайан Хедер</strong>, контрабандист старой школы, помнящий «золотой век» контрабанды на Кис. Брайан пускает Джейсона жить в один из своих домов бесплатно — в обмен на помощь с «местными разборками» и визиты на фирменную сангрию его жены Лори.</p>
                 <p><strong>Люсия Каминос</strong> — дочь, которую отец учил драться с тех пор, как она начала ходить. Семья приехала из Либерти-Сити за лучшей жизнью, а получила обычную борьбу за выживание. Драка за близких закончилась для Люсии тюремным сроком в Леониде.</p>
-                <p>Когда начинается игра, Люсия всё ещё за решёткой, а Джейсон ждёт её на Кис и пытается построить для них дом. План у них простой: выбраться из мелочёвки, подняться и наконец пожить нормально. У Леониды на них планы совсем другие.</p>
+                <p>Когда начинается игра, Люсия всё ещё за решёткой, а Джейсон ждёт её на Кис и пытается построить для них дом. План у них простой: выбраться из мелочёвки, подняться и наконец пожить нормально. Но у Леониды на них совсем другие планы.</p>
               </div>
               <aside class="side reveal" style="--i:1">
                 <div class="group">
@@ -519,7 +543,7 @@ html{scrollbar-gutter:stable}
               </aside>
             </div>
           </div>
-          <div class="lock-cover"><div class="lock-box"><b>Скрыто спойлер-щитом</b><p>Этот раздел скрыт по твоим настройкам.</p><button class="btn btn-fill" data-peek>Показать всё равно</button></div></div>
+          <div class="lock-cover"><div class="lock-box"><b>Скрыто защитой от спойлеров</b><p>Раздел скрыт по вашим настройкам.</p><button class="btn btn-fill" data-peek>Показать всё равно</button></div></div>
           </div>
         </article>
 
@@ -573,8 +597,8 @@ html{scrollbar-gutter:stable}
                 <li class="m"><span class="m-n">04</span><div><h5>Just A Scratch <span class="who j">Джейсон</span></h5><p>Пикап Vapid Ganado 1970 года — к механику Джоуи в Coastal Auto Care: ремонт и свежая покраска.</p></div></li>
                 <li class="m"><span class="m-n">05</span><div><h5>Lab Fees <span class="who j">Джейсон</span></h5><p>Сбор аренды для Брайана в бутике на Ки-Ленто. Денег у продавца нет — приходится брать товаром.</p></div></li>
                 <li class="m"><span class="m-n">06</span><div><h5>Unwanted Attention <span class="who j">Джейсон</span><span class="who x">+ Кэл</span></h5><p>В багажнике красного Imponte Phoenix на штрафстоянке полиции Хэмлета спрятан платёж. Угон, погоня, перекраска — и новый образ, чтобы копы не узнали.</p></div></li>
-                <li class="m"><span class="m-n">07</span><div><h5>Pipework <span class="who j">Джейсон</span></h5><p>Жиличка Брайана Мэнди: собрать аренду и заодно разобраться с её сантехникой.</p></div></li>
-                <li class="m"><span class="m-n">08</span><div><h5>Hey Arnold! <span class="who j">Джейсон</span><span class="who x">+ Кэл, Брайан</span></h5><p>Многолетний брокер Брайана Арнольд пропал после стычки с Kingfishers. Погоня от бара отеля Crastenburg через винный магазин и радарную станцию — до разговора на пирсе.</p></div></li>
+                <li class="m"><span class="m-n">07</span><div><h5>Pipework <span class="who j">Джейсон</span></h5><p>Мэнди, жилица Брайана: нужно собрать аренду и заодно разобраться с её сантехникой.</p></div></li>
+                <li class="m"><span class="m-n">08</span><div><h5>Hey Arnold! <span class="who j">Джейсон</span><span class="who x">+ Кэл, Брайан</span></h5><p>Арнольд, давний брокер Брайана, пропал после стычки с Kingfishers. Погоня от бара отеля Crastenburg через винный магазин и радарную станцию — до разговора на пирсе.</p></div></li>
                 <li class="m"><span class="m-n">09</span><div><h5>Island Dreams <span class="who j">Джейсон</span><span class="who x">+ Кентон</span></h5><p>Кладоискатель Кентон Рис нанимает Джейсона: погружение с мальчишником к затонувшему кораблю — лишь прикрытие для поиска сокровищ. Всё идёт не по плану, но находка того стоит.</p></div></li>
                 <li class="m"><span class="m-n">10</span><div><h5>Feng Shui <span class="who j">Джейсон</span><span class="who x">+ Кэл</span></h5><p>Последняя холостяцкая ночь: Джейсон и Кэл переставляют мебель к приезду Люсии.</p></div></li>
                 <li class="m"><span class="m-n">11</span><div><h5>Coming Home <span class="who j">Джейсон</span></h5><p>Люсия на свободе. Праздник в Rusty Anchor, появление Кэт и её бойфренда Маттиа, который хочет нанять Джейсона, — и драка в конце вечера.</p></div></li>
@@ -594,7 +618,7 @@ html{scrollbar-gutter:stable}
               <p class="note">Порядок миссий 4–7 и 12–13 в разных прохождениях немного отличается — часть заданий можно выполнять в любой последовательности.</p>
             </div></div>
           </div>
-          <div class="lock-cover"><div class="lock-box"><b>Глава 1 скрыта</b><p>Ты отметил, что ещё не начинал игру. Открыть пересказ первой главы?</p><button class="btn btn-fill" data-peek>Показать главу</button></div></div>
+          <div class="lock-cover"><div class="lock-box"><b>Глава 1 скрыта</b><p>Вы отметили, что ещё не начинали игру. Открыть пересказ первой главы?</p><button class="btn btn-fill" data-peek>Показать главу</button></div></div>
           </div>
         </article>
 
@@ -615,7 +639,7 @@ html{scrollbar-gutter:stable}
               <div class="prose reveal">
                 <p>Мотель <strong>«Старлет»</strong> в <strong>Порт-Геллхорне</strong> — выцветший курорт на побережье Залива, где никто не задаёт лишних вопросов. Джейсон прикован к кровати, и впервые игра целиком отдаёт руль Люсии.</p>
                 <p>Сначала — главное: что в сумке? Внутри статуэтка, записка под ней и жёсткий диск, который без компьютера не открыть. Вещь, ради которой их чуть не убили, пока остаётся загадкой.</p>
-                <p>Дальше — выживание. Избавиться от угнанной скорой (её уже успели прибрать местные), купить еды, заплатить хозяину мотеля. Соседка из 10-го номера <strong>Вики</strong> помогает достать обезболивающее для Джейсона — путь лежит через стрип-клуб <strong>Delights</strong> и мутного типа по прозвищу <strong>Данк</strong>. Механик <strong>Мозес Уоткинс</strong> выдаёт Люсии «чистую» машину, учит угонять и подкидывает первый заказ.</p>
+                <p>Дальше — выживание. Избавиться от угнанной скорой (её уже успели прибрать местные), купить еды, заплатить хозяину мотеля. <strong>Вики</strong>, соседка из 10-го номера, помогает достать обезболивающее для Джейсона — путь лежит через стрип-клуб <strong>Delights</strong> и мутного типа по прозвищу <strong>Данк</strong>. Механик <strong>Мозес Уоткинс</strong> выдаёт Люсии «чистую» машину, учит угонять и подкидывает первый заказ.</p>
                 <p>Когда Джейсон встаёт на ноги, пара берётся за дело вдвоём: вафельная, винный, комиссионка. План прост — собрать около <strong>$15 000</strong> и вернуться в Вайс-Сити. Вики предлагает обчистить сейф её жестокого босса, а местный король бездорожья <strong>Билли</strong> зовёт Джейсона на гонки Thrillbilly Mud Club и налёт на инкассаторский фургон.</p>
                 <p>Но прошлое находит их и здесь: к мотелю подъезжают вооружённые люди. Перестрелка в номерах и кафе, погоня с полицией по дорогам Порт-Геллхорна — и пара наконец уезжает туда, куда шла с самого начала: в Вайс-Сити, к старому другу Джейсона <strong>Дре'Квану</strong>.</p>
               </div>
@@ -657,7 +681,7 @@ html{scrollbar-gutter:stable}
               <p class="note">Миссии Билли можно пройти до финала главы — после «Checking Out» вернуться в Порт-Геллхорн в прежнем статусе не выйдет.</p>
             </div></div>
           </div>
-          <div class="lock-cover"><div class="lock-box"><b>Глава 2 скрыта</b><p>По твоим настройкам ты ещё не дошёл до Порт-Геллхорна.</p><button class="btn btn-fill" data-peek>Показать главу</button></div></div>
+          <div class="lock-cover"><div class="lock-box"><b>Глава 2 скрыта</b><p>По вашим настройкам вы ещё не дошли до Порт-Геллхорна.</p><button class="btn btn-fill" data-peek>Показать главу</button></div></div>
           </div>
         </article>
 
@@ -736,7 +760,7 @@ html{scrollbar-gutter:stable}
 
             <div class="end-card reveal">
               <h3 class="h3">Конец главы 3</h3>
-              <p>Здесь наш пересказ заканчивается. Всё, что ждёт Джейсона и Люсию после ограбления, — неизведанная территория. Узнай сам.</p>
+              <p>Здесь наш пересказ заканчивается. Всё, что ждёт Джейсона и Люсию после ограбления, — неизведанная территория. Узнайте сами.</p>
             </div>
           </div>
           <div class="lock-cover"><div class="lock-box"><b>Глава 3 скрыта</b><p>Вайс-Сити, Рауль и ограбление банка картеля ещё впереди.</p><button class="btn btn-fill" data-peek>Показать главу</button></div></div>
@@ -833,11 +857,12 @@ html{scrollbar-gutter:stable}
 <script>
 (() => {
 'use strict';
+const PHOTOS = {};
 /* Персонажи: биографии и роль в главах 1–3 */
 const CH = [
  {id:'jason',name:'Джейсон Дюваль',en:'Jason Duval',role:'Главный герой',ch:1,main:true,c:['#2de2e6','#1e2a78'],ini:'JD',
   dossier:'«Джейсон хочет лёгкой жизни, но всё становится только сложнее». Встреча с Люсией может стать лучшим — или худшим, что с ним случалось.',
-  bio:['Джейсон вырос среди аферистов и мошенников. Чтобы сбежать от трудной юности, он ушёл в армию, но после службы оказался на Леонида-Кис — и вернулся к тому, что умеет лучше всего: работе на местных наркокурьеров.',
+  bio:['Джейсон вырос среди аферистов и мошенников. Чтобы сбежать от трудной юности, он ушёл в армию, но после службы оказался на Леонида-Кис — и вернулся к тому, что умеет лучше всего, — к работе на местных наркокурьеров.',
        'Он живёт в доме на Ки-Ленто, который ему предоставил контрабандист Брайан Хедер, и в счёт жилья делает для Брайана грязную работу. Джейсон надёжен, хладнокровен в перестрелке и уверенно управляет всем, что ездит, плавает и летает, — включая гидроплан.'],
   story:{1:'Отрабатывает жильё у Брайана: выбивает аренду, угоняет машины, летает в контрабандные рейсы. Готовит дом к возвращению Люсии, теряет друга Донни и получает тяжёлое ранение после провальной «работы» для Маттиа.',
          2:'Первую половину главы приходит в себя в мотеле «Старлет». Встав на ноги, вместе с Люсией собирает деньги на возвращение в Вайс-Сити: налёты, гонки в грязи, сейф в Delights.',
@@ -852,8 +877,8 @@ const CH = [
          3:'Воссоединяется с мамой, Мией Каминос, разбирается с бандой M7 и становится одной из ключевых фигур в команде Рауля.'},
   facts:[['Корни','Либерти-Сити'],['Срок','Исправительное учреждение Хэмлет'],['Семья','Мама — Миа Каминос'],['Навыки','Рукопашный бой, угон']]},
  {id:'cal',name:'Кэл Хэмптон',en:'Cal Hampton',role:'Лучший друг Джейсона',ch:1,c:['#5fd38d','#18324a'],ini:'CH',
-  dossier:'Кэл «на самом отливе Америки — и счастлив там». Случайная паранойя любит компанию, но у его друга Джейсона планы побольше.',
-  bio:['Кэл чувствует себя в безопасности только дома: пара банок пива, прослушка переговоров береговой охраны и вкладки «инкогнито» в браузере. Он уверен, что правят миром психопаты, и не стесняется об этом говорить.',
+  dossier:'Кэл обосновался на самом краю Америки — и вполне этим доволен. А вот у его друга Джейсона планы куда масштабнее.',
+  bio:['Кэл чувствует себя в безопасности только дома: пара банок пива, прослушка переговоров береговой охраны и вкладки «инкогнито» в браузере. Он уверен, что миром правят психопаты, и не стесняется об этом говорить.',
        'При этом Кэл — один из немногих, на кого Джейсон может по-настоящему положиться.'],
   story:{1:'Помогает Джейсону угнать машину со штрафстоянки, охотится вместе с ним на брокера Арнольда, расставляет мебель к приезду Люсии. Тяжело переживает гибель Донни и увозит раненого Джейсона в больницу.',
          3:'Остаётся на связи с парой и после их переезда в Вайс-Сити.'},
@@ -887,7 +912,7 @@ const CH = [
   story:{1:'Отправляет Джейсона с мальчишником к затонувшему кораблю. Погружение идёт не по плану, но находка убеждает Джейсона работать с Кентоном и дальше.'},
   facts:[['Занятие','Подводные поиски'],['Связь','Знакомый Брайана']]},
  {id:'arnold',name:'Арнольд',en:'Arnold',role:'Брокер Брайана',ch:1,c:['#9a9a9a','#3a3a4a'],ini:'A',
-  bio:['Многолетний посредник Брайана, который после стычки с Kingfishers внезапно перестал выходить на связь.'],
+  bio:['Давний посредник Брайана, который после стычки с Kingfishers внезапно перестал выходить на связь.'],
   story:{1:'Джейсон и Кэл выслеживают его от бара отеля Crastenburg до пирса — через винный магазин, радарную станцию и погоню с байкерами.'},
   facts:[['Роль','Посредник в сделках'],['Статус','Пропал со связи']]},
  {id:'pete',name:'Пилот Пит',en:'Pilot Pete',role:'Пилот особых рейсов',ch:1,c:['#89f7fe','#4466cc'],ini:'PP',
@@ -905,7 +930,7 @@ const CH = [
   facts:[['Бизнес','Гараж и автозапчасти'],['Город','Порт-Геллхорн']]},
  {id:'dunk',name:'Данк',en:'Dunk',role:'Тот, кто «может достать»',ch:2,c:['#56ab2f','#1d4d1a'],ini:'D',
   bio:['Местный решала, живущий в трейлере. Если в Порт-Геллхорне нужны таблетки — путь лежит к нему.'],
-  story:{2:'Люсия выслеживает его через трейлер, верфь и автомойку до тира. Вместе они давят на врача, который раньше снабжал таблетками, — и сделка в доках срывается.'},
+  story:{2:'Люсия выслеживает его через трейлер, верфь и автомойку до тира. Вместе они давят на врача, который раньше снабжал Данка таблетками, — и сделка в доках срывается.'},
   facts:[['Дом','Трейлер'],['Специализация','Таблетки']]},
  {id:'billy',name:'Билли',en:'Billy',role:'Король бездорожья',ch:2,c:['#c47a2c','#4a2a10'],ini:'B',
   bio:['Лидер внедорожной тусовки Thrillbilly Mud Club из округа Келли. Любит скорость, грязь и лёгкие деньги.'],
@@ -913,7 +938,7 @@ const CH = [
   facts:[['Клуб','Thrillbilly Mud Club'],['Округ','Келли']]},
  {id:'drequan',name:'Дре\'Кван Прист',en:'Dre\'Quan Priest',role:'Продюсер Only Raw Records',ch:3,c:['#f953c6','#6a1b5a'],ini:'DQ',
   dossier:'Скорее хастлер, чем гангстер. Торговал на улице, чтобы сводить концы с концами, но цель всегда была одна — музыка.',
-  bio:['Подписал рэп-дуэт Real Dimez на лейбл Only Raw Records и нацелился на всю музыкальную сцену Вайс-Сити. Дни, когда он работал на дверях стрип-клуба Буби, похоже, сочтены.',
+  bio:['Подписал рэп-дуэт Real Dimez на лейбл Only Raw Records и нацелился на всю музыкальную сцену Вайс-Сити. Похоже, дни, когда он стоял на входе в стрип-клуб Буби, сочтены.',
        'Для Джейсона — старый друг и первый, к кому пара едет после побега из Порт-Геллхорна.'],
   story:{2:'Именно к нему пара отправляется в финале главы.',
          3:'Встречает пару в Jack of Hearts, знакомит с Буби, берёт Джейсона на сделки и устраивает месть рэперу DWNPLY.'},
@@ -925,8 +950,8 @@ const CH = [
   story:{3:'Даёт паре квартиру в Бейсайде — в счёт будущих услуг. Джейсон возит его по делам, отбивает украденные деньги на гидроцикле и выбивает его долги.'},
   facts:[['Бизнес','Недвижимость, клуб, студия'],['Клуб','Jack of Hearts'],['Лейбл','Only Raw Records']]},
  {id:'dimez',name:'Real Dimez',en:'Bae-Luxe & Roxy',role:'Рэп-дуэт',ch:3,c:['#ff0099','#3b1250'],ini:'RD',
-  dossier:'Бэй-Люкс и Рокси надеются, что молния ударит дважды.',
-  bio:['Бэй-Люкс и Рокси дружат со школы. Начинали с того, что трясли местных дилеров, а потом превратили это в живые деньги — дерзкими треками и неутомимыми соцсетями.',
+  dossier:'Бэй-Люкс и Рокси надеются повторить былой успех.',
+  bio:['Бэй-Люкс и Рокси дружат со школы. Начинали с того, что трясли местных дилеров, а потом стали зарабатывать дерзкими треками и неутомимой активностью в соцсетях.',
        'Ранний хит с рэпером DWNPLY поднял их на новый уровень. Спустя пять лет и кучу неприятностей они подписаны на Only Raw Records.'],
   story:{3:'Выступают в Jack of Hearts; вечеринка после концерта выходит из-под контроля. Снимают клип на угнанной машине в Кросстауне.'},
   facts:[['Состав','Бэй-Люкс, Рокси'],['Лейбл','Only Raw Records']]},
@@ -946,7 +971,7 @@ const CH = [
   story:{3:'Обеспечивает товаром сделку Джейсона и Дре\'Квана, а потом отправляет Джейсона на поиски некоего Чарльза в Ла-Перле.'},
   facts:[['Роль','Поставщик'],['Связь','Буби Айк']]},
  {id:'yasmani',name:'Ясмани',en:'Yasmani',role:'Скупщик',ch:3,c:['#c79081','#5a3a2e'],ini:'Y',
-  bio:['Скупщик краденого из табачной лавки. Платит больше других за ювелирку.'],
+  bio:['Скупщик краденого, который держит табачную лавку. Платит больше других за ювелирку.'],
   story:{3:'Буби знакомит с ним Джейсона в финале миссии «Boobie Time».'},
   facts:[['Профиль','Ювелирка'],['Где','Табачная лавка']]},
  {id:'randy',name:'Рэнди',en:'Randy',role:'Покупатель машин',ch:3,c:['#00c6ff','#0b3a8a'],ini:'R',
@@ -954,7 +979,7 @@ const CH = [
   story:{3:'Заказывает редчайший Zorrusso — для угона пара получает клонер ключей.'},
   facts:[['Бизнес','Автосалон'],['Заказ','Zorrusso']]},
  {id:'nicole',name:'Николь Пак',en:'Nicole Park',role:'Эксперт по сейфам',ch:3,c:['#a18cd1','#4b3a7a'],ini:'NP',
-  bio:['Специалист по безопасности и сейфам Sinfrontera National Bank. В команду Рауля попала не по своей воле.'],
+  bio:['Специалист по безопасности и сейфам в Sinfrontera National Bank. В команду Рауля попала не по своей воле.'],
   story:{3:'Команда похищает её из дома в Уэйнинг-Сэндс. Затем Николь сама предлагает потренироваться на настоящем сейфе и учит пару вскрывать замки.'},
   facts:[['Работа','Sinfrontera National Bank'],['Навык','Сейфы и охрана']]},
  {id:'andrea',name:'Андреа',en:'Andrea',role:'Связная картеля',ch:3,c:['#d4145a','#2a0a2a'],ini:'A',
@@ -963,7 +988,7 @@ const CH = [
   facts:[['Связи','Картель'],['Партнёр','Рауль']]},
  {id:'monty',name:'Монти',en:'Monty',role:'Силовик картеля',ch:3,c:['#5a5d63','#1a1b1f'],ini:'M',
   bio:['Силовик картеля, который знает, какие ячейки в Sinfrontera стоят того, чтобы их вскрывать.'],
-  story:{3:'Пару знакомят с ним, Люсия фотографирует и вырубает его, а Джейсон допрашивает. Судьбу Монти решает игрок.'},
+  story:{3:'Андреа знакомит с ним пару; Люсия фотографирует Монти и вырубает его, а Джейсон допрашивает. Судьбу Монти решает игрок.'},
   facts:[['Роль','Силовик'],['Знает','Нужные ячейки']]},
  {id:'karim',name:'Карим',en:'Karim',role:'Подрывник',ch:3,c:['#f12711','#f5af19'],ini:'K',
   bio:['Специалист по взрывчатке в команде Рауля.'],
@@ -1014,21 +1039,21 @@ const WORLDS = [
 
 /* Регионы карты: координаты в долях карты */
 const REGIONS = [
-  {id: 'vc', name: 'Вайс-Сити', en: 'Vice City', at: [.84, .5], c: ['#ff375f', '#ff9f0a'], ch: 'Главы 1 и 3',
-   text: 'Солнечная столица Леониды: неон, пляжи Оушен-Бич, клубы, яхты и деньги без чистого происхождения. Кросстаун, Бейсайд, Литл-Куба, Текеста.',
+  {id: 'vc', name: 'Вайс-Сити', en: 'Vice City', at: [.8, .62], c: ['#ff375f', '#ff9f0a'], ch: 'Главы 1 и 3',
+   text: 'Солнечная столица Леониды на юго-восточном побережье: неон, пляжи Оушен-Бич на острове напротив центра, клубы, яхты и деньги без чистого происхождения. Кросстаун, Бейсайд, Литл-Куба, Текеста.',
    spots: ['Jack of Hearts — клуб Буби Айка', 'Sinfrontera National Bank', 'Больница Вайс-Сити']},
-  {id: 'keys', name: 'Леонида-Кис', en: 'Leonida Keys', at: [.5, .9], c: ['#0aa5c2', '#64d2ff'], ch: 'Глава 1',
+  {id: 'keys', name: 'Леонида-Кис', en: 'Leonida Keys', at: [.5, .95], c: ['#0aa5c2', '#64d2ff'], ch: 'Глава 1',
    text: 'Цепочка островов к югу от материка. Закаты, лодки и контрабандисты старой школы.',
    spots: ['Дом Джейсона на Ки-Ленто', 'Бар Rusty Anchor', 'Верфь Брайана Хедера']},
-  {id: 'grass', name: 'Грассриверс', en: 'Grassrivers', at: [.62, .64], c: ['#30d158', '#0aa5c2'], ch: 'Глава 1',
+  {id: 'grass', name: 'Грассриверс', en: 'Grassrivers', at: [.645, .75], c: ['#30d158', '#0aa5c2'], ch: 'Глава 1',
    text: 'Бескрайние болота с аллигаторами и аэроглиссерами. Территория банды Kingfishers.',
    spots: ['Визит-центр Грассриверс', 'Лагерь Kingfishers']},
-  {id: 'port', name: 'Порт-Геллхорн', en: 'Port Gellhorn', at: [.25, .46], c: ['#ff9f0a', '#ff6b5b'], ch: 'Глава 2',
-   text: 'Забытое побережье Залива: выцветший курорт, дешёвые мотели, стрип-клуб Delights и грязевые гонки округа Келли.',
+  {id: 'port', name: 'Порт-Геллхорн', en: 'Port Gellhorn', at: [.245, .43], c: ['#ff9f0a', '#ff6b5b'], ch: 'Глава 2',
+   text: 'Забытое побережье Залива на западе штата: выцветший курорт, дешёвые мотели, стрип-клуб Delights и грязевые гонки округа Келли.',
    spots: ['Мотель «Старлет»', 'Стрип-клуб Delights', 'Thrillbilly Mud Club']},
-  {id: 'amb', name: 'Амброзия', en: 'Ambrosia', at: [.56, .24], c: ['#ffd60a', '#ff9f0a'], ch: 'Открытый мир',
-   text: 'Сахарный край: заводские трубы, поля тростника, маленькие городки и байкерские клубы вдоль трасс.', spots: []},
-  {id: 'kal', name: 'Маунт-Калага', en: 'Mount Kalaga National Park', at: [.3, .13], c: ['#34c759', '#5e5ce6'], ch: 'Открытый мир',
+  {id: 'amb', name: 'Амброзия', en: 'Ambrosia', at: [.515, .48], c: ['#ffd60a', '#ff9f0a'], ch: 'Открытый мир',
+   text: 'Сахарный край в самом центре штата, у озера Леонида: заводские трубы, поля тростника, маленькие городки и байкерские клубы вдоль трасс.', spots: []},
+  {id: 'kal', name: 'Маунт-Калага', en: 'Mount Kalaga National Park', at: [.38, .12], c: ['#34c759', '#5e5ce6'], ch: 'Открытый мир',
    text: 'Национальный парк на севере штата: горы, леса, охота, кемпинги и бездорожье подальше от неона.', spots: []}
 ];
 
@@ -1278,19 +1303,19 @@ const Loader = (() => {
     const far = Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y));
     fade.to(0);
     need = far / starIn() * 1.02;
-    hole.x = R; hole.to(need * 1.3, {damping: 1, response: .8});
+    hole.x = R; hole.to(need * 1.3, {damping: 1, response: .7});
   }
   function finish(){ if (finished) return; finished = true; cv.remove(); label.remove(); resolveDone(); }
   const steps = new Set(); let queue = 0, lastFill = 0, timer = 0;
   function pump(){
     if (timer || !queue) return;
-    const wait = Math.max(0, lastFill + 130 - performance.now());
+    const wait = Math.max(0, lastFill + 85 - performance.now());
     timer = setTimeout(() => {
       timer = 0; queue--; lastFill = performance.now();
       done = Math.min(6, done + 1);
       label.textContent = `Загружаем Леониду · ${done} из 6`;
       fills[done - 1].to(1, {force: true});
-      if (done === 6) setTimeout(exit, reduced ? 100 : 380); else pump();
+      if (done === 6) setTimeout(exit, reduced ? 80 : 240); else pump();
     }, wait);
   }
   addEventListener('resize', () => { if (!finished) size(); });
@@ -1313,11 +1338,13 @@ const scroller = (() => {
   const on = finePointer && !reduced;
   let target = scrollY, current = scrollY, running = false, locked = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
-  const step = () => {
-    current += (target - current) * .1;
+  let lastT = 0;
+  const step = now => {
+    const dt = lastT ? Math.min(50, now - lastT) : 16.7; lastT = now;
+    current += (target - current) * (1 - Math.pow(.89, dt / 16.67));
     if (Math.abs(target - current) < .4) { current = target; running = false; }
     window.scrollTo({top: current, behavior: 'instant'});
-    if (running) requestAnimationFrame(step);
+    if (running) requestAnimationFrame(step); else lastT = 0;
   };
   const start = () => { if (!running) { running = true; current = scrollY; requestAnimationFrame(step); } };
   const stop = () => { running = false; target = current = scrollY; };
@@ -1531,10 +1558,9 @@ const Worlds = (() => {
     if (!top) { edge.style.opacity = '0'; hint.style.opacity = '0'; return; }
 
     /* звезда: дышит в покое, раскрывается по прокрутке */
-    const breathe = p === 0 ? Math.sin(performance.now() / 1000 * 2.2) * .06 : 0;
     const far = Math.max(Math.hypot(sx, sy), Math.hypot(W - sx, sy), Math.hypot(sx, H - sy), Math.hypot(W - sx, H - sy));
     const Rmax = far / IN * 1.03;
-    const R = R0 * (1 + breathe) + (Rmax - R0) * Math.pow(p, 2.2);
+    const R = R0 + (Rmax - R0) * Math.pow(p, 2.2);
     const rot = -Math.PI / 2 + (-18 + 30 * p) * Math.PI / 180;
     const pts = starPoly(sx, sy, R, rot);
     top.el.style.clipPath = `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
@@ -1546,7 +1572,6 @@ const Worlds = (() => {
     hint.style.opacity = (1 - sstep(0, .06, p)).toFixed(3);
     hint.style.color = base.dark ? 'rgba(255,255,255,.85)' : '';
     hint.style.transform = `translate(${sx.toFixed(1)}px,${(sy + R + 14).toFixed(1)}px) translate(-50%,0)`;
-    if (p === 0) Loop.mark(render);
   }
 
   layout();
@@ -1558,179 +1583,373 @@ const Worlds = (() => {
 Loader.step('worlds');
 
 /* =========================================================
-   Рельеф карты Леониды — процедурно, прямо в браузере.
-   Высоты → отмывка рельефа → тени, «пройденные» к солнцу
-   (проход по направлению света) → цвет. Генератор отдаёт
-   управление каждые несколько строк, чтобы загрузчик не замирал.
+   Карта Леониды — рисуется процедурно, прямо в браузере.
+   Расположение регионов — по общедоступным описаниям карты:
+   Маунт-Калага на севере, Порт-Геллхорн на западе у Залива,
+   Амброзия в центре у озера Леонида, Вайс-Сити на юго-востоке
+   с пляжным островом, Грассриверс и острова Кис на юге.
+   Высоты → отмывка → тени к солнцу → цвет; затем векторные
+   кварталы со зданиями и тенями, дороги, аэропорт, подписи.
+   Тяжёлая часть считается в фоновом потоке (Web Worker).
    ========================================================= */
-const COAST = [[0, -.05], [1.05, -.05], [1.05, .16], [.93, .22], [.9, .3], [.87, .41], [.855, .5], [.85, .58], [.81, .67], [.75, .75], [.67, .8], [.6, .83],
-  [.53, .8], [.47, .73], [.42, .66], [.36, .6], [.3, .55], [.25, .5], [.2, .47], [.13, .45], [.06, .42], [-.05, .41]];
-const ROADS = [
-  [[.25, .46], [.33, .45], [.42, .44], [.55, .47], [.68, .47], [.83, .5]],
-  [[.83, .5], [.85, .4], [.87, .3], [.9, .2], [.96, .08], [1, .02]],
-  [[.55, .47], [.56, .36], [.56, .24], [.52, .13], [.47, 0]],
-  [[.56, .24], [.45, .19], [.33, .15], [.22, .12]],
-  [[.25, .46], [.17, .4], [.08, .36], [0, .34]],
-  [[.83, .5], [.8, .6], [.74, .7], [.66, .77], [.6, .82]]
-];
-const KEYS_CURVE = t => { const u = 1 - t; return [u * u * .6 + 2 * u * t * .48 + t * t * .3, u * u * .86 + 2 * u * t * .965 + t * t * .925]; };
+function mapCore(isWorker){
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const COAST = [[-.05, -.05], [1.05, -.05], [1.05, .08], [.97, .13], [.93, .2], [.9, .28], [.875, .37], [.86, .46], [.85, .55], [.84, .63], [.83, .7], [.81, .77],
+    [.77, .84], [.72, .89], [.66, .915], [.61, .905], [.57, .87], [.53, .81], [.5, .74], [.46, .67], [.42, .6], [.37, .54], [.31, .49], [.25, .455], [.18, .44],
+    [.11, .43], [.04, .41], [-.05, .4]];
+  const LAKE = {x: .6, y: .4, rx: .052, ry: .058};
+  const BARRIER = [[.878, .5], [.875, .58], [.869, .66], [.861, .745]];
+  const KEYS_CURVE = t => { const u = 1 - t; return [u * u * .63 + 2 * u * t * .5 + t * t * .33, u * u * .93 + 2 * u * t * .99 + t * t * .955]; };
+  const MILE_ZERO = [.2, .94];
+  /* кварталы: центр, радиусы, размер квартала, высота застройки, деловой центр */
+  const DIST = [
+    {id: 'vc', x: .795, y: .635, rx: .045, ry: .11, b: 11, h: 5, core: [.81, .61, .035], coreH: 30, pal: 'vc'},
+    {id: 'port', x: .245, y: .43, rx: .035, ry: .022, b: 9, h: 3, pal: 'town'},
+    {id: 'waning', x: .87, y: .3, rx: .014, ry: .03, b: 8, h: 4, pal: 'vc'},
+    {id: 'york', x: .12, y: .12, rx: .025, ry: .02, b: 8, h: 3, pal: 'town'},
+    {id: 'amb', x: .535, y: .505, rx: .02, ry: .016, b: 8, h: 3, pal: 'town'},
+    {id: 'hamlet', x: .72, y: .845, rx: .022, ry: .016, b: 8, h: 3, pal: 'town'},
+    {id: 'lento', x: .604, y: .941, rx: .03, ry: .012, b: 6, h: 2, pal: 'vc'}
+  ];
 
-function* mapGen(Wm, Hm, out){
-  const S = Wm / 800, N = Wm * Hm;
-  const hgt = new Float32Array(N), kind = new Uint8Array(N), shade = new Float32Array(N);
-  const hash = (x, y, s) => { let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 982451653)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; };
-  const vn = (x, y, s) => {
-    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
-    const a = hash(ix, iy, s), b = hash(ix + 1, iy, s), c = hash(ix, iy + 1, s), d = hash(ix + 1, iy + 1, s);
-    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-  };
-  const fbm = (x, y, o, s) => { let v = 0, a = .5, t = 0; for (let i = 0; i < o; i++) { v += a * vn(x, y, s + i); t += a; x *= 2.03; y *= 2.03; a *= .5; } return v / t; };
-  const ridged = (x, y, s) => { let v = 0, a = .5, t = 0; for (let i = 0; i < 4; i++) { const r = 1 - Math.abs(2 * vn(x, y, s + i) - 1); v += a * r * r; t += a; x *= 2.1; y *= 2.1; a *= .5; } return v / t; };
-  const vx = COAST.map(p => p[0] * Wm), vy = COAST.map(p => p[1] * Hm), nv = COAST.length;
-  function sdPoly(px, py){
-    let d = Infinity, s = 1;
-    for (let i = 0, j = nv - 1; i < nv; j = i++) {
-      const ex = vx[j] - vx[i], ey = vy[j] - vy[i], wx = px - vx[i], wy = py - vy[i];
-      const t = clamp((wx * ex + wy * ey) / (ex * ex + ey * ey), 0, 1), bx = wx - ex * t, by = wy - ey * t;
-      d = Math.min(d, bx * bx + by * by);
-      const c1 = py >= vy[i], c2 = py < vy[j], c3 = ex * wy > ey * wx;
-      if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) s = -s;
+  function* mapGen(Wm, Hm, out, kindOut){
+    const S = Wm / 800, N = Wm * Hm;
+    const hgt = new Float32Array(N), kind = kindOut || new Uint8Array(N), shade = new Float32Array(N), base = new Float32Array(N * 3);
+    const hash = (x, y, s) => { let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 982451653)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; };
+    const vn = (x, y, s) => {
+      const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      const a = hash(ix, iy, s), b = hash(ix + 1, iy, s), c = hash(ix, iy + 1, s), d = hash(ix + 1, iy + 1, s);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    };
+    const fbm = (x, y, o, s) => { let v = 0, a = .5, t = 0; for (let i = 0; i < o; i++) { v += a * vn(x, y, s + i); t += a; x *= 2.03; y *= 2.03; a *= .5; } return v / t; };
+    const ridged = (x, y, s) => { let v = 0, a = .5, t = 0; for (let i = 0; i < 4; i++) { const r = 1 - Math.abs(2 * vn(x, y, s + i) - 1); v += a * r * r; t += a; x *= 2.1; y *= 2.1; a *= .5; } return v / t; };
+    const vx = COAST.map(p => p[0] * Wm), vy = COAST.map(p => p[1] * Hm), nv = COAST.length;
+    function sdPoly(px, py){
+      let d = Infinity, s = 1;
+      for (let i = 0, j = nv - 1; i < nv; j = i++) {
+        const ex = vx[j] - vx[i], ey = vy[j] - vy[i], wx = px - vx[i], wy = py - vy[i];
+        const t = clamp((wx * ex + wy * ey) / (ex * ex + ey * ey), 0, 1), bx = wx - ex * t, by = wy - ey * t;
+        d = Math.min(d, bx * bx + by * by);
+        const c1 = py >= vy[i], c2 = py < vy[j], c3 = ex * wy > ey * wx;
+        if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) s = -s;
+      }
+      return s * Math.sqrt(d);
     }
-    return s * Math.sqrt(d);
-  }
-  const keys = Array.from({length: 17}, (_, i) => { const [x, y] = KEYS_CURVE(i / 16); return [x * Wm, y * Hm, (6 + 8 * hash(i, 3, 9)) * S * (i < 3 ? 1.5 : 1)]; });
-  const G = (x, y, cx, cy, sx, sy) => { const dx = (x - cx * Wm) / (sx * S), dy = (y - cy * Hm) / (sy * S); return Math.exp(-.5 * (dx * dx + dy * dy)); };
-  const SEA = 0, BEACH = 1, LAND = 2, FOREST = 3, SWAMP = 4, MARSH = 5, FARM = 6, URBAN = 7, STREET = 8, PARK = 9, ROCK = 10;
+    /* расстояние до берега считаем на грубой сетке и интерполируем — в разы быстрее */
+    const CG = 4, gw = Math.ceil(Wm / CG) + 2, gh = Math.ceil(Hm / CG) + 2, grid = new Float32Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) grid[j * gw + i] = -sdPoly(i * CG, j * CG);
+    const coastD = (x, y) => {
+      const gx = x / CG, gy = y / CG, i = Math.floor(gx), j = Math.floor(gy), fx = gx - i, fy = gy - j, o = j * gw + i;
+      return (grid[o] * (1 - fx) + grid[o + 1] * fx) * (1 - fy) + (grid[o + gw] * (1 - fx) + grid[o + gw + 1] * fx) * fy;
+    };
+    yield .05;
+    const keys = Array.from({length: 19}, (_, i) => { const [x, y] = KEYS_CURVE(i / 18); return [x * Wm, y * Hm, (6 + 7 * hash(i, 3, 9)) * S * (i < 3 ? 1.5 : 1)]; });
+    keys.push([MILE_ZERO[0] * Wm, MILE_ZERO[1] * Hm, 17 * S]);
+    const bar = BARRIER.map(([x, y]) => [x * Wm, y * Hm]);
+    const segD = (px, py, ax, ay, bx, by) => { const ex = bx - ax, ey = by - ay, t = clamp(((px - ax) * ex + (py - ay) * ey) / (ex * ex + ey * ey), 0, 1); return Math.hypot(px - ax - ex * t, py - ay - ey * t); };
+    const G = (x, y, cx, cy, sx, sy) => { const dx = (x - cx * Wm) / (sx * S), dy = (y - cy * Hm) / (sy * S); return Math.exp(-.5 * (dx * dx + dy * dy)); };
+    const SEA = 0, LAKEW = 1, BEACH = 2, LAND = 3, FOREST = 4, SWAMP = 5, MARSH = 6, FARM = 7, URBAN = 8, ROCK = 9, MANGROVE = 10;
+    const P3 = {
+      deep: [30, 122, 172], mid: [54, 168, 204], shallow: [122, 216, 226], foam: [214, 245, 240], lake: [72, 160, 186], beach: [243, 228, 184],
+      low: [150, 204, 118], low2: [124, 184, 100], pine: [92, 152, 92], forest: [60, 130, 80], forest2: [44, 106, 66], rock: [168, 156, 136], rock2: [210, 202, 186],
+      saw: [168, 176, 108], saw2: [146, 164, 96], hammock: [70, 122, 70], marsh: [84, 158, 156], mangrove: [52, 110, 72], ground: [226, 224, 218], dirt: [200, 184, 146]
+    };
+    const crops = [[150, 196, 96], [178, 208, 110], [120, 176, 84], [204, 196, 120], [168, 142, 104], [140, 190, 100]];
+    let cr = 0, cg = 0, cb = 0;
+    const set = c => { cr = c[0]; cg = c[1]; cb = c[2]; };
+    const blend = (c, t) => { if (t <= 0) return; cr += (c[0] - cr) * t; cg += (c[1] - cg) * t; cb += (c[2] - cb) * t; };
+    const lerp3 = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+    const lr = Math.min(LAKE.rx * Wm, LAKE.ry * Hm);
 
-  const P3 = {
-    deep: [32, 128, 176], mid: [58, 172, 206], shallow: [128, 220, 228], foam: [214, 245, 240], beach: [243, 226, 178],
-    low: [146, 206, 120], low2: [120, 184, 102], forest: [62, 134, 82], forest2: [44, 108, 68], rock: [164, 150, 128], rock2: [206, 196, 178],
-    swamp: [108, 162, 112], marsh: [86, 168, 166], street: [200, 202, 208], park: [128, 196, 108], hedge: [150, 186, 110]
-  };
-  const farm = [[190, 216, 122], [216, 206, 132], [154, 198, 112], [228, 198, 122], [172, 208, 142], [204, 222, 150]];
-  const roofs = [[232, 232, 236], [208, 212, 222], [240, 218, 206], [192, 200, 214], [246, 200, 210], [184, 226, 228], [250, 232, 214]];
-  const base = new Float32Array(N * 3);
-  let cr = 0, cg = 0, cb = 0;
-  const set = col => { cr = col[0]; cg = col[1]; cb = col[2]; };
-  const blend = (col, t) => { if (t <= 0) return; cr += (col[0] - cr) * t; cg += (col[1] - cg) * t; cb += (col[2] - cb) * t; };
-  const lerp3 = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
-
-  /* проход 1: высоты, типы поверхности и базовый цвет (границы регионов размыты шумом, высоты непрерывны) */
-  for (let y = 0; y < Hm; y++) {
-    for (let x = 0; x < Wm; x++) {
-      const i = y * Wm + x;
-      const w1 = fbm(x / (70 * S), y / (70 * S), 3, 1) - .5, w2 = vn(x / (14 * S), y / (14 * S), 20) - .5;
-      let d = -sdPoly(x + .5, y + .5) + w1 * 44 * S + w2 * 8 * S;
-      if (y > .6 * Hm) for (const [kx, ky, kr] of keys) { const kd = kr - Math.hypot((x - kx) * .8, y - ky) + w2 * 5 * S; if (kd > d) d = kd; }
-      if (d <= 0) {
-        kind[i] = SEA;
-        const ds = -d / S, n = vn(x / (3 * S), y / (1.6 * S), 70) * .06 - .03;
-        set(ds < 2.2 ? P3.foam : ds < 26 ? lerp3(P3.shallow, P3.mid, (ds - 2.2) / 24) : lerp3(P3.mid, P3.deep, Math.min(1, (ds - 26) / 110)));
-        base[i * 3] = cr * (1 + n); base[i * 3 + 1] = cg * (1 + n); base[i * 3 + 2] = cb * (1 + n);
-        continue;
-      }
-      const nb = vn(x / (28 * S), y / (28 * S), 33), nf = vn(x / (12 * S), y / (12 * S), 34);
-      let h = Math.min(d, 40 * S) / (40 * S) * 3 * S + fbm(x / (50 * S), y / (50 * S), 3, 4) * 5 * S, k = LAND;
-      const gk = G(x, y, .3, .13, 125, 85), ga = G(x, y, .56, .25, 115, 70), gg = G(x, y, .62, .64, 62, 92),
-            gv = G(x, y, .825, .5, 34, 92), gc = G(x, y, .835, .47, 16, 26), gp = G(x, y, .255, .455, 26, 18);
-      set(lerp3(P3.low, P3.low2, nf));
-      if (gk > .02) {
-        h += (gk - .02) * (24 + 80 * ridged(x / (40 * S), y / (40 * S), 30)) * S;
-        const fw = sstep(.15, .27, gk * (.75 + .5 * nb));
-        if (fw > 0) { blend(lerp3(P3.forest, P3.forest2, vn(x / (2.2 * S), y / (2.2 * S), 90)), fw); if (fw > .5) k = FOREST; }
-        const rk = sstep(52 * S, 76 * S, h);
-        if (rk > 0) { blend(lerp3(P3.rock, P3.rock2, sstep(70 * S, 100 * S, h)), rk); if (rk > .5) k = ROCK; }
-      }
-      if (ga > .03) {
-        h += (ga - .03) * 9 * S * fbm(x / (26 * S), y / (26 * S), 2, 40);
-        const fm = sstep(.3, .42, ga * (.7 + .6 * nb)) * (k === LAND ? 1 : 0);
+    /* проход 1: суша и вода, высоты, базовый цвет */
+    for (let y = 0; y < Hm; y++) {
+      const fy = y / Hm;
+      for (let x = 0; x < Wm; x++) {
+        const i = y * Wm + x;
+        const w1 = fbm(x / (70 * S), y / (70 * S), 3, 1) - .5, w2 = vn(x / (14 * S), y / (14 * S), 20) - .5;
+        let d = coastD(x, y) + w1 * 40 * S + w2 * 7 * S;
+        const le = (Math.hypot((x - LAKE.x * Wm) / (LAKE.rx * Wm), (y - LAKE.y * Hm) / (LAKE.ry * Hm)) - 1) * lr + w1 * 16 * S + w2 * 5 * S;
+        let lake = false;
+        if (le < d) { d = le; lake = true; }
+        if (x > .75 * Wm && fy > .35 && fy < .9) for (let k = 0; k < bar.length - 1; k++) { const db = 4.5 * S - segD(x, y, bar[k][0], bar[k][1], bar[k + 1][0], bar[k + 1][1]) + w2 * 2 * S; if (db > d) { d = db; lake = false; } }
+        if (fy > .6) for (const [kx, ky, kr] of keys) { const kd = kr - Math.hypot((x - kx) * .75, y - ky) + w2 * 4 * S; if (kd > d) { d = kd; lake = false; } }
+        if (d <= 0) {
+          const ds = -d / S, n = vn(x / (3 * S), y / (1.6 * S), 70) * .05 - .025;
+          if (lake) { kind[i] = LAKEW; set(lerp3(P3.shallow, P3.lake, Math.min(1, ds / 14))); }
+          else { kind[i] = SEA; set(ds < 2 ? P3.foam : ds < 26 ? lerp3(P3.shallow, P3.mid, (ds - 2) / 24) : lerp3(P3.mid, P3.deep, Math.min(1, (ds - 26) / 120))); }
+          base[i * 3] = cr * (1 + n); base[i * 3 + 1] = cg * (1 + n); base[i * 3 + 2] = cb * (1 + n);
+          continue;
+        }
+        const nb = vn(x / (28 * S), y / (28 * S), 33), nf = vn(x / (12 * S), y / (12 * S), 34);
+        let h = Math.min(d, 40 * S) / (40 * S) * 3 * S + fbm(x / (50 * S), y / (50 * S), 3, 4) * 5 * S, k = LAND;
+        set(lerp3(P3.low, P3.low2, nf));
+        /* сосновые леса севера */
+        const pf = fbm(x / (40 * S), y / (40 * S), 2, 12) * sstep(.55, .15, fy);
+        if (pf > .3) { blend(lerp3(P3.pine, P3.forest2, vn(x / (2 * S), y / (2 * S), 13)), sstep(.3, .42, pf)); h += sstep(.3, .45, pf) * 1.5 * S; }
+        /* Маунт-Калага */
+        const gk = G(x, y, .38, .11, 165, 72);
+        if (gk > .02) {
+          h += (gk - .02) * (24 + 72 * ridged(x / (38 * S), y / (38 * S), 30)) * S;
+          const fw = sstep(.14, .26, gk * (.75 + .5 * nb));
+          if (fw > 0) { blend(lerp3(P3.forest, P3.forest2, vn(x / (2 * S), y / (2 * S), 90)), fw); if (fw > .5) k = FOREST; }
+          const rk = sstep(50 * S, 74 * S, h);
+          if (rk > 0) { blend(lerp3(P3.rock, P3.rock2, sstep(68 * S, 96 * S, h)), rk); if (rk > .5) k = ROCK; }
+        }
+        /* Амброзия: поля сахарного тростника с рядами посадок */
+        const ga = G(x, y, .5, .49, 100, 58);
+        const fm = sstep(.28, .4, ga * (.7 + .6 * nb)) * (k === LAND ? 1 : 0);
         if (fm > 0) {
-          const fy = Math.floor(y / (18 * S)), off = hash(fy, 1, 71) * 30 * S, fx = Math.floor((x + off) / (30 * S));
-          const edge = (x + off) % (30 * S) < 1 || y % (18 * S) < 1;
-          blend(edge ? P3.hedge : farm[Math.floor(hash(fx, fy, 7) * farm.length)], fm * .85); k = FARM;
+          const fh = 17 * S, fw2 = 26 * S, fyi = Math.floor(y / fh), off = hash(fyi, 1, 71) * fw2, fxi = Math.floor((x + off) / fw2);
+          const ex = (x + off) - fxi * fw2, ey = y - fyi * fh, seed = hash(fxi, fyi, 7);
+          if (ex < 1.2 || ey < 1.2) blend(P3.dirt, fm);
+          else { const c = crops[Math.floor(seed * crops.length)], rows = Math.sin(((seed > .5 ? x : y) / (2.3 * S)) * Math.PI * 2) * .07; blend(c.map(v => v * (1 + rows)), fm); }
+          if (fm > .5) k = FARM;
         }
-      }
-      const sw = sstep(.12, .5, gg);
-      if (sw > 0) {
-        h *= 1 - .85 * sw;
-        const sc = sstep(.24, .36, gg * (.7 + .6 * nb));
-        if (sc > 0) {
-          blend(lerp3(P3.swamp, P3.low2, vn(x / (6 * S), y / (6 * S), 95)), sc); k = SWAMP;
-          const ch = Math.abs(vn(x / (22 * S), y / (22 * S), 51) - .5);
-          const mw = sstep(.22, .5, gg * (.8 + .4 * nb));
-          if (mw > 0 && (ch < (.012 + .03 * gg) * mw || fbm(x / (7 * S), y / (7 * S), 2, 55) > 1 - .34 * mw)) { k = MARSH; h *= .6; set(P3.marsh); }
+        /* Грассриверс: осока, острова деревьев, протоки; мангры у берега */
+        const gg = G(x, y, .64, .76, 78, 74);
+        const sw = sstep(.12, .45, gg);
+        if (sw > 0) {
+          h *= 1 - .85 * sw;
+          const sc = sstep(.22, .34, gg * (.7 + .6 * nb));
+          if (sc > 0) {
+            blend(lerp3(P3.saw, P3.saw2, vn(x / (5 * S), y / (9 * S), 95)), sc); k = SWAMP;
+            const tree = fbm(x / (9 * S), y / (20 * S), 3, 57);
+            if (tree > .6) { blend(P3.hammock, sstep(.6, .64, tree) * sc); h += sstep(.6, .66, tree) * 1.6 * S; }
+            const ch = Math.abs(vn(x / (24 * S), y / (44 * S), 51) - .5), mw = sstep(.24, .5, gg * (.8 + .4 * nb));
+            if (mw > 0 && (ch < (.01 + .024 * gg) * mw || fbm(x / (6 * S), y / (8 * S), 2, 55) > 1 - .3 * mw)) { k = MARSH; h *= .5; set(P3.marsh); }
+            if (d < 10 * S && gg > .15) { set(P3.mangrove); k = MANGROVE; h += .8 * S; }
+          }
         }
+        if (d < (3 + w2 * 4) * S && k !== ROCK && k !== MANGROVE) { k = BEACH; h = Math.min(h, 1); set(lake ? P3.low2 : P3.beach); }
+        /* городская застройка: ровная площадка, здания нарисуем вектором */
+        if (d > 2.5 * S) for (const D of DIST) {
+          const ux = (x / Wm - D.x) / D.rx, uy = (y / Hm - D.y) / D.ry;
+          if (ux * ux + uy * uy + (nf - .5) * .5 < 1) { k = URBAN; set(P3.ground); break; }
+        }
+        kind[i] = k; hgt[i] = h; base[i * 3] = cr; base[i * 3 + 1] = cg; base[i * 3 + 2] = cb;
       }
-      if (d < (3 + w2 * 4) * S && k !== ROCK) { k = BEACH; h = Math.min(h, 1); set(P3.beach); }
-      const tv = gv * (.55 + .9 * nf), tp = gp * (.55 + .9 * nf);
-      if ((tv > .32 || tp > .45) && d > 2.5 * S) {
-        const cs = Math.max(6, Math.round(8 * S)), cx = Math.floor(x / cs), cy = Math.floor(y / cs), lx = x - cx * cs, ly = y - cy * cs;
-        if (lx < 2 || ly < 2) { k = STREET; h = .3 * S; set(P3.street); }
-        else if (hash(cx, cy, 8) < .08) { k = PARK; h = .6 * S; set(P3.park); }
-        else { k = URBAN; h = (1.4 + Math.pow(hash(cx, cy, 5), 2) * (2 + 13 * gc + (tv > .32 ? 3 : 0))) * S; set(roofs[Math.floor(hash(cx, cy, 6) * roofs.length)]); }
-      }
-      kind[i] = k; hgt[i] = h; base[i * 3] = cr; base[i * 3 + 1] = cg; base[i * 3 + 2] = cb;
+      if (y % 6 === 5) yield .05 + y / Hm * .6;
     }
-    if (y % 4 === 3) yield y / Hm * .6;
-  }
 
-  /* проход 2: тени — проход по направлению к солнцу (свет сверху слева) */
-  const Lx = -.55, Ly = -.6, Lz = .58, len = Math.hypot(Lx, Ly), dx = -Lx / len, dy = -Ly / len, tanE = Lz / len;
-  const a = dx, b = dy, w10 = a * (1 - b), w01 = (1 - a) * b, w11 = a * b, ws = w10 + w01 + w11;
-  const sweep = new Float32Array(N);
-  for (let y = 0; y < Hm; y++) {
-    for (let x = 0; x < Wm; x++) {
+    /* проход 2: тени — проход вдоль направления к солнцу (свет сверху слева) */
+    const Lx = -.55, Ly = -.6, Lz = .58, len = Math.hypot(Lx, Ly), a = -Lx / len, b = -Ly / len, tanE = Lz / len;
+    const w10 = a * (1 - b), w01 = (1 - a) * b, w11 = a * b, ws = w10 + w01 + w11, sweep = new Float32Array(N);
+    for (let y = 0; y < Hm; y++) for (let x = 0; x < Wm; x++) {
       const i = y * Wm + x, h = hgt[i];
-      let up = 0;
-      if (x > 0 && y > 0) up = (w10 * sweep[i - 1] + w01 * sweep[i - Wm] + w11 * sweep[i - Wm - 1]) / ws - tanE;
-      const s = Math.max(h, up); sweep[i] = s;
-      shade[i] = clamp((s - h) / (2.5 * S), 0, 1);
+      const up = x > 0 && y > 0 ? (w10 * sweep[i - 1] + w01 * sweep[i - Wm] + w11 * sweep[i - Wm - 1]) / ws - tanE : 0;
+      const s = Math.max(h, up); sweep[i] = s; shade[i] = clamp((s - h) / (2.5 * S), 0, 1);
     }
-  }
-  yield .65;
+    yield .7;
 
-  /* проход 3: свет и тени */
-  for (let y = 0; y < Hm; y++) {
-    for (let x = 0; x < Wm; x++) {
-      const i = y * Wm + x, k = kind[i];
-      let lit = 1;
-      if (k !== SEA && k < URBAN && x > 0 && y > 0 && x < Wm - 1 && y < Hm - 1) {
-        const gx = (hgt[i + 1] - hgt[i - 1]) * .5, gy = (hgt[i + Wm] - hgt[i - Wm]) * .5, nl = Math.hypot(gx, gy, 1);
-        lit = clamp(((-gx * Lx - gy * Ly + Lz) / nl) / Lz, .45, 1.3);
+    /* проход 3: свет и тени */
+    for (let y = 0; y < Hm; y++) {
+      for (let x = 0; x < Wm; x++) {
+        const i = y * Wm + x, k = kind[i];
+        let lit = 1;
+        if (k > LAKEW && k !== URBAN && x > 0 && y > 0 && x < Wm - 1 && y < Hm - 1) {
+          const gx = (hgt[i + 1] - hgt[i - 1]) * .5, gy = (hgt[i + Wm] - hgt[i - Wm]) * .5, nl = Math.hypot(gx, gy, 1);
+          lit = clamp(((-gx * Lx - gy * Ly + Lz) / nl) / Lz, .45, 1.3);
+        }
+        const f = lit * (1 - .4 * shade[i]) * (1 + (hash(x, y, 99) - .5) * .04), o = i * 4;
+        out[o] = base[i * 3] * f; out[o + 1] = base[i * 3 + 1] * f; out[o + 2] = base[i * 3 + 2] * f; out[o + 3] = 255;
       }
-      const f = lit * (1 - .4 * shade[i]) * (1 + (hash(x, y, 99) - .5) * .05), o = i * 4;
-      out[o] = base[i * 3] * f; out[o + 1] = base[i * 3 + 1] * f; out[o + 2] = base[i * 3 + 2] * f; out[o + 3] = 255;
+      if (y % 12 === 11) yield .7 + y / Hm * .3;
     }
-    if (y % 8 === 7) yield .65 + y / Hm * .35;
   }
+
+  if (isWorker) {
+    self.onmessage = e => {
+      const {W, H} = e.data, out = new Uint8ClampedArray(W * H * 4), kind = new Uint8Array(W * H);
+      for (const _ of mapGen(W, H, out, kind)) {}
+      self.postMessage({out, kind}, [out.buffer, kind.buffer]);
+    };
+    return null;
+  }
+  return {mapGen, COAST, LAKE, BARRIER, KEYS_CURVE, MILE_ZERO, DIST, URBAN: 8};
 }
 
-/* Дороги, мосты к островам, река, подписи морей */
-function mapExtras(ctx, Wm, Hm){
-  const S = Wm / 800, P = ([x, y]) => [x * Wm, y * Hm];
-  const line = (pts, w, col) => { ctx.beginPath(); pts.map(P).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.stroke(); };
+/* =========================================================
+   Векторный слой: реки, аэропорты, кварталы со зданиями и тенями,
+   дороги, мосты, подписи, роза ветров
+   ========================================================= */
+function mapExtras(ctx, Wm, Hm, kind, M){
+  const S = Wm / 800, R = rng(20261119), P = ([x, y]) => [x * Wm, y * Hm];
+  const kindAt = (x, y) => { x |= 0; y |= 0; return x < 0 || y < 0 || x >= Wm || y >= Hm ? 0 : kind[y * Wm + x]; };
+  const urban = (x, y) => kindAt(x, y) === M.URBAN;
+  const path = pts => { ctx.beginPath(); pts.map(P).forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); };
+  const smooth = pts => {
+    const p = pts.map(P); ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+    for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(p[i][0], p[i][1], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2);
+    ctx.lineTo(p[p.length - 1][0], p[p.length - 1][1]);
+  };
   ctx.lineCap = ctx.lineJoin = 'round';
-  /* река с гор к заливу */
-  ctx.beginPath(); ctx.moveTo(.3 * Wm, .2 * Hm);
-  ctx.bezierCurveTo(.26 * Wm, .28 * Hm, .36 * Wm, .32 * Hm, .3 * Wm, .4 * Hm); ctx.bezierCurveTo(.27 * Wm, .44 * Hm, .3 * Wm, .47 * Hm, .29 * Wm, .53 * Hm);
-  ctx.lineWidth = 2.2 * S; ctx.strokeStyle = 'rgba(70,165,200,.85)'; ctx.stroke();
-  /* шоссе к островам */
-  const keys = Array.from({length: 24}, (_, i) => KEYS_CURVE(i / 23));
-  line([[.6, .82], ...keys], 3.2 * S, 'rgba(255,255,255,.55)');
-  line([[.6, .82], ...keys], 1.4 * S, 'rgba(120,120,130,.8)');
-  for (const r of ROADS) { line(r, 4 * S, 'rgba(0,0,0,.12)'); line(r, 2.4 * S, '#fff7e8'); }
-  ctx.font = `600 ${Math.round(13 * S)}px -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif`;
-  ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.textAlign = 'center';
-  if (ctx.letterSpacing !== undefined) ctx.letterSpacing = `${4 * S}px`;
-  ctx.fillText('ЗАЛИВ', .2 * Wm, .7 * Hm); ctx.fillText('ОКЕАН', .95 * Wm, .76 * Hm);
+
+  /* реки */
+  ctx.strokeStyle = 'rgba(78,166,196,.9)';
+  for (const [w, pts] of [[2.2, [[.4, .17], [.35, .26], [.31, .35], [.28, .42], [.265, .46]]], [2, [[.55, .06], [.59, .15], [.6, .25], [.6, .345]]], [1.8, [[.61, .455], [.62, .54], [.645, .63], [.63, .72]]]]) {
+    ctx.lineWidth = w * S; smooth(pts); ctx.stroke();
+  }
+
+  /* аэропорт Вайс-Сити и авиабаза на острове Майл-Зиро */
+  const runway = (cx, cy, L, ang) => {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+    ctx.fillStyle = '#c9ddb2'; ctx.fillRect(-L / 2 - 6 * S, -9 * S, L + 12 * S, 22 * S);
+    ctx.fillStyle = '#6b7077'; ctx.fillRect(-L / 2, -5 * S, L, 3.4 * S); ctx.fillRect(-L / 2 + 6 * S, 6 * S, L - 12 * S, 3.4 * S);
+    ctx.fillStyle = '#9aa0a8'; ctx.fillRect(-L / 2 + 4 * S, 1 * S, L - 8 * S, 1.2 * S);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (let x = -L / 2 + 4 * S; x < L / 2 - 6 * S; x += 7 * S) { ctx.fillRect(x, -3.5 * S, 3.5 * S, .5 * S); ctx.fillRect(x + 6 * S, 7.5 * S, 3.5 * S, .5 * S); }
+    ctx.restore();
+  };
+  runway(.722 * Wm, .604 * Hm, 46 * S, 0);
+  runway(M.MILE_ZERO[0] * Wm, M.MILE_ZERO[1] * Hm, 26 * S, -.15);
+
+  /* здания: собираем, сортируем по высоте, рисуем тень и крышу */
+  const objs = [];
+  const PAL = {
+    vc: ['#f5f2ec', '#ebe6dc', '#f7dcd6', '#d9eee8', '#e4e8f0', '#f2e4ca', '#d2dbe6', '#fbe9d0'],
+    town: ['#e9e2d4', '#dad3c5', '#efe7d7', '#cbc4b6', '#e3d7c1', '#d6cfc0'],
+    glass: ['#a7bdd2', '#8ea8c1', '#c2d2df', '#7e96af', '#b5c7d6']
+  };
+  const split = (x, y, w, h, n, out) => {
+    if (n <= 1 || w < 4 * S || h < 4 * S) { out.push([x, y, w, h]); return out; }
+    const r = .35 + R() * .3;
+    if (w >= h) { split(x, y, w * r, h, Math.ceil(n / 2), out); split(x + w * r, y, w * (1 - r), h, Math.floor(n / 2), out); }
+    else { split(x, y, w, h * r, Math.ceil(n / 2), out); split(x, y + h * r, w, h * (1 - r), Math.floor(n / 2), out); }
+    return out;
+  };
+  for (const D of M.DIST) {
+    const bsz = D.b * S, st = Math.max(2, Math.round(bsz * .24));
+    const x0 = (D.x - D.rx * 1.2) * Wm, x1 = (D.x + D.rx * 1.2) * Wm, y0 = (D.y - D.ry * 1.2) * Hm, y1 = (D.y + D.ry * 1.2) * Hm;
+    for (let gy = y0; gy < y1; gy += bsz) for (let gx = x0; gx < x1; gx += bsz) {
+      const bx = gx + st / 2, by = gy + st / 2, bw = bsz - st, bh = bsz - st;
+      if (!(urban(bx, by) && urban(bx + bw, by) && urban(bx, by + bh) && urban(bx + bw, by + bh))) continue;
+      const core = D.core ? Math.max(0, 1 - Math.hypot((bx + bw / 2) / Wm - D.core[0], ((by + bh / 2) / Hm - D.core[1]) * .75) / D.core[2]) : 0;
+      if (core < .15 && R() < .07) { objs.push({t: 'park', x: bx, y: by, w: bw, h: bh, H: 0}); for (let k = 0; k < 4; k++) objs.push({t: 'tree', x: bx + R() * bw, y: by + R() * bh, H: 1.6 * S}); continue; }
+      const lots = split(bx, by, bw, bh, core > .3 ? 1 + (R() < .5) : 2 + Math.floor(R() * 3), []);
+      for (const [lx, ly, lw, lh] of lots) {
+        const tall = core > .05, H = (tall ? 2 + D.coreH * core * (.3 + .7 * R()) : 1 + D.h * (.35 + .65 * R() * R())) * S;
+        const pal = tall && H > 8 * S ? PAL.glass : PAL[D.pal];
+        let w = lw - 1.4, h = lh - 1.4;
+        if (!tall && lw * lh > 40 * S * S && R() < .18) { objs.push({t: 'pool', x: lx + lw * .58, y: ly + lh * .6, w: lw * .32, h: lh * .26, H: 0}); w *= .55; }
+        if (w > 1.5 && h > 1.5) objs.push({t: 'bld', x: lx + .7, y: ly + .7, w, h, H, c: pal[Math.floor(R() * pal.length)]});
+        if (!tall && R() < .35) objs.push({t: 'tree', x: lx + R() * lw, y: ly + lh - 1, H: 1.4 * S});
+      }
+    }
+  }
+  /* отели вдоль пляжного острова Оушен-Бич */
+  const bar = M.BARRIER.map(P);
+  for (let k = 0; k < bar.length - 1; k++) {
+    const [ax, ay] = bar[k], [bx, by] = bar[k + 1], L = Math.hypot(bx - ax, by - ay);
+    for (let t = 4 * S; t < L - 2 * S; t += (4.5 + R() * 2.5) * S) {
+      const x = ax + (bx - ax) * t / L, y = ay + (by - ay) * t / L, w = (2.4 + R() * 1.6) * S, h = (2.6 + R() * 1.8) * S;
+      if (R() < .12) { objs.push({t: 'pool', x: x - w / 2, y: y - h / 2, w: w * .7, h: h * .6, H: 0}); continue; }
+      objs.push({t: 'bld', x: x - w / 2 - .6 * S, y: y - h / 2, w, h, H: (2 + R() * R() * 11) * S, c: PAL.vc[Math.floor(R() * PAL.vc.length)]});
+    }
+  }
+  /* сахарный завод в Амброзии */
+  const mx = .548 * Wm, my = .52 * Hm;
+  objs.push({t: 'bld', x: mx, y: my, w: 14 * S, h: 8 * S, H: 5 * S, c: '#d7d2c8'}, {t: 'bld', x: mx + 15 * S, y: my + 2 * S, w: 6 * S, h: 6 * S, H: 7 * S, c: '#c9c3b7'});
+  for (let k = 0; k < 3; k++) objs.push({t: 'stack', x: mx + (3 + k * 4) * S, y: my - 3 * S, r: 1.3 * S, H: 16 * S});
+  objs.sort((p, q) => p.H - q.H);
+  const sv = [.95, 1.03];
+  for (const o of objs) {
+    const sx = o.H * sv[0], sy = o.H * sv[1];
+    if (o.t === 'park') { ctx.fillStyle = '#93c97c'; ctx.fillRect(o.x, o.y, o.w, o.h); continue; }
+    if (o.t === 'pool') { ctx.fillStyle = '#5fd0e2'; ctx.fillRect(o.x, o.y, o.w, o.h); continue; }
+    if (o.t === 'tree' || o.t === 'stack') {
+      ctx.strokeStyle = 'rgba(25,40,35,.25)'; ctx.lineWidth = (o.r || 1.3 * S) * 2;
+      ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(o.x + sx, o.y + sy); ctx.stroke();
+      ctx.fillStyle = o.t === 'tree' ? '#4f9a5a' : '#b9b3a8'; ctx.beginPath(); ctx.arc(o.x, o.y, o.r || 1.3 * S, 0, 7); ctx.fill();
+      continue;
+    }
+    const {x, y, w, h} = o;
+    ctx.fillStyle = 'rgba(25,35,45,.27)';
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w + sx, y + sy); ctx.lineTo(x + w + sx, y + h + sy); ctx.lineTo(x + sx, y + h + sy); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = o.c; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(x, y, w, .8); ctx.fillRect(x, y, .8, h);
+    ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x, y + h - .8, w, .8); ctx.fillRect(x + w - .8, y, .8, h);
+    if (o.H > 10 * S && w > 5 && h > 5) { ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(x + w * .3, y + h * .3, w * .4, h * .4); }
+  }
+
+  /* дороги и мосты */
+  const ROADS = [
+    [[.95, 0], [.92, .12], [.885, .24], [.862, .34], [.848, .45], [.83, .55], [.816, .62], [.81, .7], [.79, .77], [.75, .83], [.7, .87], [.645, .905]],
+    [[.245, .43], [.33, .47], [.42, .5], [.53, .5], [.62, .53], [.7, .58], [.79, .62]],
+    [[.79, .6], [.74, .5], [.7, .38], [.66, .25], [.6, .12], [.56, 0]],
+    [[.245, .43], [.2, .32], [.15, .2], [.12, .12], [.1, 0]],
+    [[.53, .5], [.5, .38], [.46, .25], [.4, .14], [.3, .09], [.12, .12]]
+  ];
+  const keysRoad = Array.from({length: 30}, (_, i) => M.KEYS_CURVE(i / 29));
+  const causeways = [[[.834, .575], [.876, .57]], [[.838, .635], [.871, .635]], [[.832, .7], [.866, .7]]];
+  ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.lineWidth = 4.2 * S;
+  ROADS.forEach(r => { smooth(r); ctx.stroke(); });
+  causeways.forEach(r => { path(r); ctx.stroke(); });
+  smooth([[.645, .905], ...keysRoad, [.24, .945], M.MILE_ZERO]); ctx.lineWidth = 3 * S; ctx.stroke();
+  ctx.strokeStyle = '#fff6e4'; ctx.lineWidth = 2.4 * S;
+  ROADS.forEach(r => { smooth(r); ctx.stroke(); });
+  causeways.forEach(r => { path(r); ctx.stroke(); });
+  ctx.lineWidth = 1.5 * S; smooth([[.645, .905], ...keysRoad, [.24, .945], M.MILE_ZERO]); ctx.stroke();
+
+  /* подписи */
+  const font = (w, px) => `${w} ${Math.round(px * S)}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif`;
+  const spaced = px => { if ('letterSpacing' in ctx) ctx.letterSpacing = `${px * S}px`; };
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = font(700, 15); spaced(6); ctx.fillStyle = 'rgba(255,255,255,.78)';
+  ctx.fillText('ЗАЛИВ', .2 * Wm, .66 * Hm); ctx.fillText('ОКЕАН', .95 * Wm, .62 * Hm);
+  ctx.font = font(700, 9); spaced(3); ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.fillText('ОЗЕРО', M.LAKE.x * Wm, (M.LAKE.y - .015) * Hm); ctx.fillText('ЛЕОНИДА', M.LAKE.x * Wm, (M.LAKE.y + .017) * Hm);
+  spaced(.2); ctx.font = font(600, 11);
+  const label = (t, x, y, align = 'center') => {
+    ctx.textAlign = align; ctx.lineWidth = 3.4 * S; ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.fillStyle = '#26303b';
+    ctx.strokeText(t, x * Wm, y * Hm); ctx.fillText(t, x * Wm, y * Hm);
+  };
+  label('Уэйнинг-Сэндс', .848, .3, 'right'); label('Йорктаун', .12, .158); label('Хэмлет', .69, .85, 'right');
+  label('Майл-Зиро', M.MILE_ZERO[0], M.MILE_ZERO[1] + .04); label('Аэропорт', .722, .652); label('Оушен-Бич', .895, .52, 'left');
+
   /* роза ветров */
-  const cx = .1 * Wm, cy = .88 * Hm, R = 26 * S;
+  const cx = .08 * Wm, cy = .86 * Hm, Rr = 24 * S;
   ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = 'rgba(255,255,255,.85)';
-  for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -R); ctx.lineTo(5 * S, 0); ctx.lineTo(-5 * S, 0); ctx.closePath(); ctx.fill(); }
-  ctx.fillStyle = '#ff375f'; ctx.beginPath(); ctx.moveTo(0, -R); ctx.lineTo(5 * S, 0); ctx.lineTo(-5 * S, 0); ctx.closePath(); ctx.fill();
+  for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -Rr); ctx.lineTo(4.5 * S, 0); ctx.lineTo(-4.5 * S, 0); ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle = '#ff375f'; ctx.beginPath(); ctx.moveTo(0, -Rr); ctx.lineTo(4.5 * S, 0); ctx.lineTo(-4.5 * S, 0); ctx.closePath(); ctx.fill();
   ctx.restore();
-  ctx.font = `700 ${Math.round(11 * S)}px -apple-system,Helvetica,Arial,sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.9)';
-  ctx.fillText('N', cx, cy - R - 6 * S);
+  ctx.textAlign = 'center'; ctx.font = font(700, 10); spaced(0); ctx.fillStyle = 'rgba(255,255,255,.92)';
+  ctx.fillText('N', cx, cy - Rr - 7 * S);
+}
+
+/* =========================================================
+   Текстура карты: из кэша браузера, из фонового потока
+   или (если потоки недоступны) по кусочкам на главном потоке
+   ========================================================= */
+function mapTexture(){
+  const KEY = 'vs_map_v5', Wm = 1200, Hm = 900, M = mapCore(false);
+  const toUrl = data => fetch(data).then(r => r.blob()).then(b => URL.createObjectURL(b)).catch(() => data);
+  try { const cached = localStorage.getItem(KEY); if (cached) return toUrl(cached); } catch (_) {}
+  const viaWorker = () => new Promise(res => {
+    let url;
+    try {
+      url = URL.createObjectURL(new Blob([`(${mapCore.toString()})(true);`], {type: 'text/javascript'}));
+      const w = new Worker(url);
+      const done = d => { w.terminate(); URL.revokeObjectURL(url); res(d); };
+      w.onmessage = e => done(e.data);
+      w.onerror = e => { e.preventDefault && e.preventDefault(); done(null); };
+      w.postMessage({W: Wm, H: Hm});
+    } catch (_) { res(null); }
+  });
+  const viaMain = () => new Promise(res => {
+    const out = new Uint8ClampedArray(Wm * Hm * 4), kind = new Uint8Array(Wm * Hm), gen = M.mapGen(Wm, Hm, out, kind);
+    const work = () => { const t0 = performance.now(); while (performance.now() - t0 < 8) { if (gen.next().done) { res({out, kind}); return; } } requestAnimationFrame(work); };
+    requestAnimationFrame(work);
+  });
+  return viaWorker().then(d => d || viaMain()).then(({out, kind}) => {
+    const cv = document.createElement('canvas'); cv.width = Wm; cv.height = Hm;
+    const ctx = cv.getContext('2d');
+    ctx.putImageData(new ImageData(out, Wm, Hm), 0, 0);
+    mapExtras(ctx, Wm, Hm, kind, M);
+    const data = cv.toDataURL('image/jpeg', .86);
+    try { localStorage.setItem(KEY, data); } catch (_) {}
+    return new Promise(res => cv.toBlob(b => res(b ? URL.createObjectURL(b) : data), 'image/jpeg', .9));
+  });
 }
 
 /* =========================================================
@@ -1760,6 +1979,8 @@ const MapView = (() => {
     parent = col;
   }
   const faces = rows.map(rs => rs.map(r => r.firstElementChild));
+  const flat = document.createElement('div'); flat.className = 'map-flat'; shift.insertBefore(flat, cover);
+  let isFlat = null;
 
   /* метки регионов */
   const pins = REGIONS.map((g, i) => {
@@ -1806,11 +2027,15 @@ const MapView = (() => {
     const t = reduced ? 1 : clamp(-r.top / Math.max(1, r.height - H), 0, 1);
     const A = sstep(.03, .26, t), B = sstep(.28, .48, t), C = sstep(.52, .68, t);
     const tc = 178 * (1 - A), tr = 178 * (1 - B), cc = Math.cos(tc * deg), cr = Math.cos(tr * deg);
-    for (let c = 1; c < COLS; c++) cols[c].style.transform = `rotateY(${(c % 2 ? -tc : tc).toFixed(2)}deg)`;
-    for (let c = 0; c < COLS; c++) for (let k = 1; k < ROWS; k++) rows[c][k].style.transform = `rotateX(${(k % 2 ? tr : -tr).toFixed(2)}deg)`;
-    /* бумага на сгибах темнеет */
-    const sc = Math.sin(tc * deg) * .22, sr = Math.sin(tr * deg) * .2;
-    for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) faces[c][k].style.setProperty('--sh', ((c % 2 ? sc : 0) + (k % 2 ? sr : 0)).toFixed(3));
+    const nowFlat = A >= 1 && B >= 1;
+    if (nowFlat !== isFlat) { isFlat = nowFlat; flat.style.display = nowFlat ? 'block' : 'none'; cols[0].style.visibility = nowFlat ? 'hidden' : ''; }
+    if (!nowFlat) {
+      for (let c = 1; c < COLS; c++) cols[c].style.transform = `rotateY(${(c % 2 ? -tc : tc).toFixed(2)}deg)`;
+      for (let c = 0; c < COLS; c++) for (let k = 1; k < ROWS; k++) rows[c][k].style.transform = `rotateX(${(k % 2 ? tr : -tr).toFixed(2)}deg)`;
+      /* бумага на сгибах темнеет */
+      const sc = Math.sin(tc * deg) * .22, sr = Math.sin(tr * deg) * .2;
+      for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) faces[c][k].style.setProperty('--sh', ((c % 2 ? sc : 0) + (k % 2 ? sr : 0)).toFixed(3));
+    }
     /* центрирование: ширина и высота видимой части сложенной карты */
     const wNow = cc < 0 ? pw * (2 + cc) : pw * (2 + 2 * cc), hNow = ph * (2 + cr);
     shift.style.transform = `translate3d(${((mw - wNow) / 2).toFixed(2)}px,${((mh - hNow) / 2).toFixed(2)}px,0)`;
@@ -1818,10 +2043,10 @@ const MapView = (() => {
     cover.style.transform = `translateZ(${(16 + 40 * A).toFixed(1)}px)`;
     cover.style.visibility = A > .15 ? 'hidden' : '';
     /* наклон в макет */
-    const pack = 1 - A, s = (1 + .45 * pack) * (1 + (narrow ? .06 : .3) * C);
-    const rx = 14 * pack + 50 * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
-    tilt.style.transform = `translateY(${(-copyH * (narrow ? .5 : .6) * C).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
-    tilt.style.setProperty('--tilt', (50 * C - oy.x * 4 * C).toFixed(2) + 'deg');
+    const pack = 1 - A, s = (1 + .45 * pack) * (1 + (narrow ? -.04 : .3) * C);
+    const T = narrow ? 36 : 50, rx = 14 * pack + T * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
+    tilt.style.transform = `translateY(${(-(narrow ? copyH * .5 + H * .07 : copyH * .6) * C).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    tilt.style.setProperty('--tilt', (T * C - oy.x * 4 * C).toFixed(2) + 'deg');
     blurT.style.opacity = blurB.style.opacity = C.toFixed(3);
     copy.style.opacity = (1 - sstep(.1, .7, C)).toFixed(3);
     copy.style.transform = `translateY(${(-24 * sstep(.1, .7, C)).toFixed(1)}px)`;
@@ -1829,31 +2054,13 @@ const MapView = (() => {
     showPins(C > .6);
   }
 
-  /* рельеф: генерируем кусками между кадрами, затем отдаём панелям */
-  function generate(){
-    const Wm = 800, Hm = 600, cv = document.createElement('canvas'); cv.width = Wm; cv.height = Hm;
-    const ctx = cv.getContext('2d'), img = ctx.createImageData(Wm, Hm), gen = mapGen(Wm, Hm, img.data);
-    return new Promise(res => {
-      const work = () => {
-        const t0 = performance.now();
-        while (performance.now() - t0 < 9) { if (gen.next().done) { finish(); return; } }
-        requestAnimationFrame(work);
-      };
-      const finish = () => {
-        ctx.putImageData(img, 0, 0); mapExtras(ctx, Wm, Hm);
-        const apply = url => { stage.style.setProperty('--map-img', `url("${url}")`); res(); };
-        if (cv.toBlob) cv.toBlob(b => apply(b ? URL.createObjectURL(b) : cv.toDataURL('image/jpeg', .9)), 'image/jpeg', .9);
-        else apply(cv.toDataURL('image/jpeg', .9));
-      };
-      requestAnimationFrame(work);
-    });
-  }
-
   layout();
   let rT = 0;
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
   Frame.add(render);
-  generate().then(() => Loader.step('map'), e => { console.error(e); Loader.step('map'); });
+  /* текстура рельефа готовится в фоне и не задерживает загрузку */
+  const startTexture = () => mapTexture().then(url => { stage.style.setProperty('--map-img', `url("${url}")`); stage.classList.add('ready'); }, e => console.error(e));
+  if ('requestIdleCallback' in window) requestIdleCallback(startTexture, {timeout: 1200}); else setTimeout(startTexture, 300);
   return {layout, render};
 })();
 
@@ -1862,6 +2069,9 @@ const MapView = (() => {
    навигация, появление блоков
    ========================================================= */
 const byId = Object.fromEntries(CH.map(c => [c.id, c]));
+/* фото персонажей: файлы из img/characters подключаются при сборке (build.py) */
+const photo = id => PHOTOS[id] || '';
+const faceIcon = c => photo(c.id) ? `<i class="ph" aria-hidden="true" style="background-image:url('${photo(c.id)}')">${c.ini}</i>` : `<i aria-hidden="true">${c.ini}</i>`;
 let progress = 3;
 try { const v = localStorage.getItem('vs_progress'); if (v !== null && /^[0-3]$/.test(v)) progress = +v; } catch (_) {}
 
@@ -1875,14 +2085,14 @@ const observeReveal = (root = document) => $$('.reveal:not(.in)', root).forEach(
 const grid = $('#grid');
 grid.innerHTML = CH.map((c, i) => `
   <button class="card reveal" type="button" data-id="${c.id}" data-ch="${c.ch}" ${c.main ? 'data-main="1"' : ''} style="--a:${c.c[0]};--b:${c.c[1]};--i:${i % 4}" aria-label="${c.name} — открыть досье">
-    <div class="card-art">${c.main ? '<span class="card-star">Главный</span>' : ''}<span class="card-tag">Гл. ${roman[c.ch]}</span><span class="card-ini" aria-hidden="true">${c.ini}</span></div>
+    <div class="card-art${photo(c.id) ? ' has-photo' : ''}">${photo(c.id) ? `<img class="card-photo" src="${photo(c.id)}" alt="" loading="lazy" decoding="async">` : ''}${c.main ? '<span class="card-star">Главный</span>' : ''}<span class="card-tag">Гл. ${roman[c.ch]}</span><span class="card-ini" aria-hidden="true">${c.ini}</span></div>
     <div class="card-body"><h3>${c.name}</h3><p>${c.role}</p></div>
     <div class="card-lock"><b>Глава ${roman[c.ch]}</b><span>Нажмите, чтобы раскрыть</span></div>
   </button>`).join('');
 $$('.face').forEach(f => {
   const c = byId[f.dataset.open]; if (!c) return;
   f.type = 'button'; f.style.setProperty('--a', c.c[0]); f.style.setProperty('--b', c.c[1]);
-  f.innerHTML = `<i aria-hidden="true">${c.ini}</i>${c.name}`;
+  f.innerHTML = `${faceIcon(c)}${c.name}`;
 });
 const filters = $$('#filters button');
 filters.forEach(b => b.addEventListener('click', () => {
@@ -1977,7 +2187,7 @@ function dossier(c){
   const vis = chs.filter(n => n <= progress), hidden = chs.length - vis.length;
   const tl = vis.map(n => `<li><b>Гл. ${roman[n]}</b><span>${c.story[n]}</span></li>`).join('') +
     (hidden ? `<li class="hid">Ещё ${hidden} ${plural(hidden, 'глава скрыта', 'главы скрыты', 'глав скрыто')} защитой от спойлеров</li>` : '');
-  return `<div class="sh-hero" style="--a:${c.c[0]};--b:${c.c[1]}"><span class="ini" aria-hidden="true">${c.ini}</span>
+  return `<div class="sh-hero${photo(c.id) ? ' has-photo' : ''}" style="--a:${c.c[0]};--b:${c.c[1]}${photo(c.id) ? `;--ph:url('${photo(c.id)}')` : ''}"><span class="ini" aria-hidden="true">${c.ini}</span>
       <div class="sh-role">${c.role} · с главы ${roman[c.ch]}</div><h2 class="sh-name" id="shName">${c.name}</h2><div class="sh-en">${c.en}</div></div>
     <div class="sh-body" style="--a:${c.c[0]};--b:${c.c[1]}">
       ${c.dossier ? `<div class="sh-quote"><small>Из досье</small>${c.dossier}</div>` : ''}
@@ -1996,7 +2206,7 @@ const UI = {
       <div class="sh-body" style="--a:${g.c[0]};--b:${g.c[1]}">
         <div class="sh-quote">${g.text}</div>
         ${g.spots.length ? `<div class="sh-sec">Важные места</div><ul class="sh-tl">${g.spots.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ul>` : ''}
-        ${who.length ? `<div class="sh-sec">Кого здесь встретить</div><div class="faces">${who.map(c => `<button class="face" type="button" data-open="${c.id}" style="--a:${c.c[0]};--b:${c.c[1]}"><i aria-hidden="true">${c.ini}</i>${c.name}</button>`).join('')}</div>` : ''}
+        ${who.length ? `<div class="sh-sec">Кого здесь встретить</div><div class="faces">${who.map(c => `<button class="face" type="button" data-open="${c.id}" style="--a:${c.c[0]};--b:${c.c[1]}">${faceIcon(c)}${c.name}</button>`).join('')}</div>` : ''}
       </div>`, from);
   }
 };
@@ -2023,6 +2233,7 @@ segBtns.forEach(b => b.addEventListener('click', () => {
 }));
 $$('[data-peek]').forEach(btn => btn.addEventListener('click', () => { btn.closest('.chapter').dataset.peek = '1'; applyShield(); }));
 applyShield();
+Loader.step('story');
 addEventListener('resize', () => placeThumb(false));
 
 /* --- открытие досье: карточки, лица в главах, плитки героев --- */
@@ -2077,7 +2288,7 @@ if (statsBox) {
 observeReveal();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Loader.step('fonts'), () => Loader.step('fonts')); else Loader.step('fonts');
 if (document.readyState === 'complete') Loader.step('load'); else addEventListener('load', () => Loader.step('load'));
-setTimeout(() => ['dom', 'fonts', 'worlds', 'people', 'map', 'load'].forEach(s => Loader.step(s)), 9000);
+setTimeout(() => ['dom', 'fonts', 'worlds', 'people', 'story', 'load'].forEach(s => Loader.step(s)), 9000);
 Loader.done.then(() => {
   placeThumb(false); Worlds.layout(); MapView.layout(); Frame.req();
   if (location.hash && location.hash.length > 1 && $(location.hash)) setTimeout(() => goTo(location.hash), 60);

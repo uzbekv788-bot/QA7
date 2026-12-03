@@ -3,6 +3,9 @@
    навигация, появление блоков
    ========================================================= */
 const byId = Object.fromEntries(CH.map(c => [c.id, c]));
+/* фото персонажей: файлы из img/characters подключаются при сборке (build.py) */
+const photo = id => PHOTOS[id] || '';
+const faceIcon = c => photo(c.id) ? `<i class="ph" aria-hidden="true" style="background-image:url('${photo(c.id)}')">${c.ini}</i>` : `<i aria-hidden="true">${c.ini}</i>`;
 let progress = 3;
 try { const v = localStorage.getItem('vs_progress'); if (v !== null && /^[0-3]$/.test(v)) progress = +v; } catch (_) {}
 
@@ -16,14 +19,14 @@ const observeReveal = (root = document) => $$('.reveal:not(.in)', root).forEach(
 const grid = $('#grid');
 grid.innerHTML = CH.map((c, i) => `
   <button class="card reveal" type="button" data-id="${c.id}" data-ch="${c.ch}" ${c.main ? 'data-main="1"' : ''} style="--a:${c.c[0]};--b:${c.c[1]};--i:${i % 4}" aria-label="${c.name} — открыть досье">
-    <div class="card-art">${c.main ? '<span class="card-star">Главный</span>' : ''}<span class="card-tag">Гл. ${roman[c.ch]}</span><span class="card-ini" aria-hidden="true">${c.ini}</span></div>
+    <div class="card-art${photo(c.id) ? ' has-photo' : ''}">${photo(c.id) ? `<img class="card-photo" src="${photo(c.id)}" alt="" loading="lazy" decoding="async">` : ''}${c.main ? '<span class="card-star">Главный</span>' : ''}<span class="card-tag">Гл. ${roman[c.ch]}</span><span class="card-ini" aria-hidden="true">${c.ini}</span></div>
     <div class="card-body"><h3>${c.name}</h3><p>${c.role}</p></div>
     <div class="card-lock"><b>Глава ${roman[c.ch]}</b><span>Нажмите, чтобы раскрыть</span></div>
   </button>`).join('');
 $$('.face').forEach(f => {
   const c = byId[f.dataset.open]; if (!c) return;
   f.type = 'button'; f.style.setProperty('--a', c.c[0]); f.style.setProperty('--b', c.c[1]);
-  f.innerHTML = `<i aria-hidden="true">${c.ini}</i>${c.name}`;
+  f.innerHTML = `${faceIcon(c)}${c.name}`;
 });
 const filters = $$('#filters button');
 filters.forEach(b => b.addEventListener('click', () => {
@@ -118,7 +121,7 @@ function dossier(c){
   const vis = chs.filter(n => n <= progress), hidden = chs.length - vis.length;
   const tl = vis.map(n => `<li><b>Гл. ${roman[n]}</b><span>${c.story[n]}</span></li>`).join('') +
     (hidden ? `<li class="hid">Ещё ${hidden} ${plural(hidden, 'глава скрыта', 'главы скрыты', 'глав скрыто')} защитой от спойлеров</li>` : '');
-  return `<div class="sh-hero" style="--a:${c.c[0]};--b:${c.c[1]}"><span class="ini" aria-hidden="true">${c.ini}</span>
+  return `<div class="sh-hero${photo(c.id) ? ' has-photo' : ''}" style="--a:${c.c[0]};--b:${c.c[1]}${photo(c.id) ? `;--ph:url('${photo(c.id)}')` : ''}"><span class="ini" aria-hidden="true">${c.ini}</span>
       <div class="sh-role">${c.role} · с главы ${roman[c.ch]}</div><h2 class="sh-name" id="shName">${c.name}</h2><div class="sh-en">${c.en}</div></div>
     <div class="sh-body" style="--a:${c.c[0]};--b:${c.c[1]}">
       ${c.dossier ? `<div class="sh-quote"><small>Из досье</small>${c.dossier}</div>` : ''}
@@ -137,7 +140,7 @@ const UI = {
       <div class="sh-body" style="--a:${g.c[0]};--b:${g.c[1]}">
         <div class="sh-quote">${g.text}</div>
         ${g.spots.length ? `<div class="sh-sec">Важные места</div><ul class="sh-tl">${g.spots.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ul>` : ''}
-        ${who.length ? `<div class="sh-sec">Кого здесь встретить</div><div class="faces">${who.map(c => `<button class="face" type="button" data-open="${c.id}" style="--a:${c.c[0]};--b:${c.c[1]}"><i aria-hidden="true">${c.ini}</i>${c.name}</button>`).join('')}</div>` : ''}
+        ${who.length ? `<div class="sh-sec">Кого здесь встретить</div><div class="faces">${who.map(c => `<button class="face" type="button" data-open="${c.id}" style="--a:${c.c[0]};--b:${c.c[1]}">${faceIcon(c)}${c.name}</button>`).join('')}</div>` : ''}
       </div>`, from);
   }
 };
@@ -164,6 +167,7 @@ segBtns.forEach(b => b.addEventListener('click', () => {
 }));
 $$('[data-peek]').forEach(btn => btn.addEventListener('click', () => { btn.closest('.chapter').dataset.peek = '1'; applyShield(); }));
 applyShield();
+Loader.step('story');
 addEventListener('resize', () => placeThumb(false));
 
 /* --- открытие досье: карточки, лица в главах, плитки героев --- */
@@ -218,7 +222,7 @@ if (statsBox) {
 observeReveal();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Loader.step('fonts'), () => Loader.step('fonts')); else Loader.step('fonts');
 if (document.readyState === 'complete') Loader.step('load'); else addEventListener('load', () => Loader.step('load'));
-setTimeout(() => ['dom', 'fonts', 'worlds', 'people', 'map', 'load'].forEach(s => Loader.step(s)), 9000);
+setTimeout(() => ['dom', 'fonts', 'worlds', 'people', 'story', 'load'].forEach(s => Loader.step(s)), 9000);
 Loader.done.then(() => {
   placeThumb(false); Worlds.layout(); MapView.layout(); Frame.req();
   if (location.hash && location.hash.length > 1 && $(location.hash)) setTimeout(() => goTo(location.hash), 60);

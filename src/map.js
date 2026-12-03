@@ -25,6 +25,8 @@ const MapView = (() => {
     parent = col;
   }
   const faces = rows.map(rs => rs.map(r => r.firstElementChild));
+  const flat = document.createElement('div'); flat.className = 'map-flat'; shift.insertBefore(flat, cover);
+  let isFlat = null;
 
   /* метки регионов */
   const pins = REGIONS.map((g, i) => {
@@ -71,11 +73,15 @@ const MapView = (() => {
     const t = reduced ? 1 : clamp(-r.top / Math.max(1, r.height - H), 0, 1);
     const A = sstep(.03, .26, t), B = sstep(.28, .48, t), C = sstep(.52, .68, t);
     const tc = 178 * (1 - A), tr = 178 * (1 - B), cc = Math.cos(tc * deg), cr = Math.cos(tr * deg);
-    for (let c = 1; c < COLS; c++) cols[c].style.transform = `rotateY(${(c % 2 ? -tc : tc).toFixed(2)}deg)`;
-    for (let c = 0; c < COLS; c++) for (let k = 1; k < ROWS; k++) rows[c][k].style.transform = `rotateX(${(k % 2 ? tr : -tr).toFixed(2)}deg)`;
-    /* бумага на сгибах темнеет */
-    const sc = Math.sin(tc * deg) * .22, sr = Math.sin(tr * deg) * .2;
-    for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) faces[c][k].style.setProperty('--sh', ((c % 2 ? sc : 0) + (k % 2 ? sr : 0)).toFixed(3));
+    const nowFlat = A >= 1 && B >= 1;
+    if (nowFlat !== isFlat) { isFlat = nowFlat; flat.style.display = nowFlat ? 'block' : 'none'; cols[0].style.visibility = nowFlat ? 'hidden' : ''; }
+    if (!nowFlat) {
+      for (let c = 1; c < COLS; c++) cols[c].style.transform = `rotateY(${(c % 2 ? -tc : tc).toFixed(2)}deg)`;
+      for (let c = 0; c < COLS; c++) for (let k = 1; k < ROWS; k++) rows[c][k].style.transform = `rotateX(${(k % 2 ? tr : -tr).toFixed(2)}deg)`;
+      /* бумага на сгибах темнеет */
+      const sc = Math.sin(tc * deg) * .22, sr = Math.sin(tr * deg) * .2;
+      for (let c = 0; c < COLS; c++) for (let k = 0; k < ROWS; k++) faces[c][k].style.setProperty('--sh', ((c % 2 ? sc : 0) + (k % 2 ? sr : 0)).toFixed(3));
+    }
     /* центрирование: ширина и высота видимой части сложенной карты */
     const wNow = cc < 0 ? pw * (2 + cc) : pw * (2 + 2 * cc), hNow = ph * (2 + cr);
     shift.style.transform = `translate3d(${((mw - wNow) / 2).toFixed(2)}px,${((mh - hNow) / 2).toFixed(2)}px,0)`;
@@ -83,10 +89,10 @@ const MapView = (() => {
     cover.style.transform = `translateZ(${(16 + 40 * A).toFixed(1)}px)`;
     cover.style.visibility = A > .15 ? 'hidden' : '';
     /* наклон в макет */
-    const pack = 1 - A, s = (1 + .45 * pack) * (1 + (narrow ? .06 : .3) * C);
-    const rx = 14 * pack + 50 * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
-    tilt.style.transform = `translateY(${(-copyH * (narrow ? .5 : .6) * C).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
-    tilt.style.setProperty('--tilt', (50 * C - oy.x * 4 * C).toFixed(2) + 'deg');
+    const pack = 1 - A, s = (1 + .45 * pack) * (1 + (narrow ? -.04 : .3) * C);
+    const T = narrow ? 36 : 50, rx = 14 * pack + T * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
+    tilt.style.transform = `translateY(${(-(narrow ? copyH * .5 + H * .07 : copyH * .6) * C).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    tilt.style.setProperty('--tilt', (T * C - oy.x * 4 * C).toFixed(2) + 'deg');
     blurT.style.opacity = blurB.style.opacity = C.toFixed(3);
     copy.style.opacity = (1 - sstep(.1, .7, C)).toFixed(3);
     copy.style.transform = `translateY(${(-24 * sstep(.1, .7, C)).toFixed(1)}px)`;
@@ -94,30 +100,12 @@ const MapView = (() => {
     showPins(C > .6);
   }
 
-  /* рельеф: генерируем кусками между кадрами, затем отдаём панелям */
-  function generate(){
-    const Wm = 800, Hm = 600, cv = document.createElement('canvas'); cv.width = Wm; cv.height = Hm;
-    const ctx = cv.getContext('2d'), img = ctx.createImageData(Wm, Hm), gen = mapGen(Wm, Hm, img.data);
-    return new Promise(res => {
-      const work = () => {
-        const t0 = performance.now();
-        while (performance.now() - t0 < 9) { if (gen.next().done) { finish(); return; } }
-        requestAnimationFrame(work);
-      };
-      const finish = () => {
-        ctx.putImageData(img, 0, 0); mapExtras(ctx, Wm, Hm);
-        const apply = url => { stage.style.setProperty('--map-img', `url("${url}")`); res(); };
-        if (cv.toBlob) cv.toBlob(b => apply(b ? URL.createObjectURL(b) : cv.toDataURL('image/jpeg', .9)), 'image/jpeg', .9);
-        else apply(cv.toDataURL('image/jpeg', .9));
-      };
-      requestAnimationFrame(work);
-    });
-  }
-
   layout();
   let rT = 0;
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
   Frame.add(render);
-  generate().then(() => Loader.step('map'), e => { console.error(e); Loader.step('map'); });
+  /* текстура рельефа готовится в фоне и не задерживает загрузку */
+  const startTexture = () => mapTexture().then(url => { stage.style.setProperty('--map-img', `url("${url}")`); stage.classList.add('ready'); }, e => console.error(e));
+  if ('requestIdleCallback' in window) requestIdleCallback(startTexture, {timeout: 1200}); else setTimeout(startTexture, 300);
   return {layout, render};
 })();
