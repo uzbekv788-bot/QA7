@@ -1,0 +1,115 @@
+/* =========================================================
+   Тема «Вайс-Сити»: ночной неон, закатное небо, ретро-сетка.
+   Включается переключателем в навигации (класс html.vice).
+   ========================================================= */
+.w-tint{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:linear-gradient(180deg,rgba(26,6,72,.64) 0%,rgba(92,16,124,.4) 52%,rgba(255,64,140,.24) 100%)}
+
+html.vice{
+  --bg:#120726; --bg2:#1b0c35; --card:#1d0e38; --ink:#fdf0ff; --ink2:rgba(250,226,255,.74); --ink3:rgba(250,226,255,.52);
+  --sep:rgba(255,255,255,.1); --blue:#ff3cac; --coral:#ff5fa2; --sea:#2de2e6; --sun:#ffb340; --violet:#9b5de5;
+  --neon:#ff3cac; --neon2:#2de2e6; --gold:#ffd23f;
+  color-scheme:dark; background:#120726;
+}
+html.vice #app{background:transparent}
+html.vice.sheet-open #app{background:var(--bg)}
+/* закатное небо за страницей */
+html.vice body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% 118%,rgba(255,110,60,.34),rgba(255,60,172,.2) 38%,transparent 66%),
+             radial-gradient(70% 45% at 88% -8%,rgba(45,226,230,.13),transparent 62%),
+             linear-gradient(180deg,#0c0420 0%,#150832 48%,#280b43 100%)}
+/* лёгкое зерно, как на старой плёнке */
+html.vice body::after{content:"";position:fixed;inset:0;z-index:950;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* типографика: неоновое свечение и закатный градиент логотипа */
+html.vice .display,html.vice .h2,html.vice .h3{text-shadow:0 0 28px rgba(255,60,172,.35)}
+html.vice .display{font-style:italic}
+html.vice .grad{background:linear-gradient(90deg,#ff3cac,#ff7a45 52%,#ffd23f);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px rgba(255,60,172,.45))}
+html.vice .eyebrow{color:var(--neon2);text-shadow:0 0 12px rgba(45,226,230,.55)}
+html.vice .statement p strong{color:#fff}
+html.vice .prose p{color:rgba(250,234,255,.86)}
+html.vice .link{color:var(--neon2)}
+html.vice .sec-alt{background:linear-gradient(180deg,rgba(255,60,172,.07),rgba(45,226,230,.04));box-shadow:inset 0 1px 0 rgba(255,60,172,.28),inset 0 -1px 0 rgba(45,226,230,.2)}
+html.vice :focus-visible{outline-color:rgba(45,226,230,.8)}
+
+/* навигация */
+html.vice .nav,html.vice .nav[data-theme="dark"]{background:rgba(16,6,34,.66);color:#fdf0ff;box-shadow:0 1px 0 rgba(255,60,172,.28)}
+html.vice .brand svg{color:#ff3cac;filter:drop-shadow(0 0 6px rgba(255,60,172,.9))}
+html.vice .nav-links a.active{background:rgba(255,60,172,.22);box-shadow:0 0 14px rgba(255,60,172,.35)}
+html.vice .tb-track{background:linear-gradient(90deg,#ff3cac,#ff7a45 60%,#ffd23f);box-shadow:0 0 14px rgba(255,60,172,.6)}
+html.vice .tb-knob{transform:translateX(20px);background:#1a0b2e;color:#2de2e6}
+html.vice .theme-btn:active .tb-knob{transform:translateX(20px) scale(.9)}
+html.vice .tb-sun{opacity:0;transform:rotate(90deg) scale(.5)}
+html.vice .tb-palm{opacity:1;transform:none}
+html.vice .tb-label{opacity:1;color:#ff9fdc;text-shadow:0 0 10px rgba(255,60,172,.7)}
+
+/* кнопки */
+html.vice .btn-fill,html.vice .mv-open{background:linear-gradient(90deg,#ff3cac,#ff7a45);color:#fff;box-shadow:0 0 18px rgba(255,60,172,.45)}
+html.vice .btn-fill:hover{background:linear-gradient(90deg,#ff52b8,#ff8a55)}
+html.vice .btn-glass{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+html.vice .btn-glass:hover{background:rgba(255,255,255,.15)}
+
+/* миры: дневные сцены становятся закатом над неоном */
+html.vice .w-tint{opacity:1}
+html.vice .world.dark .w-tint{background:linear-gradient(180deg,rgba(26,6,72,.28),rgba(255,60,172,.12))}
+html.vice .w-copy{color:#fff;text-shadow:0 2px 24px rgba(20,0,50,.6)}
+html.vice .w-copy .lead{color:rgba(255,238,255,.86)}
+html.vice .world .eyebrow{color:var(--neon2)}
+html.vice .w-veil{background:linear-gradient(180deg,rgba(18,7,38,.72),rgba(18,7,38,.45) 55%,rgba(18,7,38,0))}
+html.vice .enter-hint{color:rgba(255,255,255,.86)}
+html.vice .star-edge path{stroke:#ff8fd8;filter:drop-shadow(0 0 8px rgba(255,60,172,.95))}
+html.vice .pc-face{box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 26px rgba(255,60,172,.28)}
+html.vice .w-dots button.on i{background:#ff3cac;box-shadow:0 0 10px #ff3cac}
+
+/* сюжет и персонажи */
+html.vice .seg{background:rgba(255,255,255,.08)}
+html.vice .seg-thumb{background:linear-gradient(90deg,#ff3cac,#ff7a45);box-shadow:0 0 14px rgba(255,60,172,.5)}
+html.vice .seg button[aria-pressed="true"]{color:#fff}
+html.vice .card{background:var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+html.vice .card:hover{box-shadow:0 0 0 1px rgba(255,60,172,.5),0 14px 40px -10px rgba(255,60,172,.35)}
+html.vice .card-star,html.vice .face,html.vice .filters button,html.vice .m-n{background:#2a1548;color:var(--ink)}
+html.vice .filters button[aria-pressed="true"]{background:linear-gradient(90deg,#ff3cac,#ff7a45);color:#fff;box-shadow:0 0 14px rgba(255,60,172,.4)}
+html.vice .mis-toggle:hover{background:#25123f}
+html.vice .card-lock{background:rgba(18,7,38,.62)}
+html.vice .lock-box{background:rgba(29,14,56,.84);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,60,172,.32)}
+html.vice .who.j{background:rgba(45,226,230,.14);color:#7cf3f5}
+html.vice .who.l{background:rgba(255,60,172,.16);color:#ff8fd0}
+html.vice .who.b{background:rgba(155,93,229,.22);color:#c9a6ff}
+html.vice .who.x{background:rgba(255,255,255,.08)}
+html.vice .tile.j{background:linear-gradient(160deg,#20c9d0 -10%,#3a1d8a 100%)}
+html.vice .tile.l{background:linear-gradient(160deg,#ff3cac 0%,#ff8a3d 100%)}
+html.vice .tile{box-shadow:0 0 40px -10px rgba(255,60,172,.35)}
+html.vice .chip{background:rgba(255,255,255,.08)}
+html.vice .end-card{background:linear-gradient(160deg,#1a0b2e,#4a1460 60%,#ff3cac 130%);box-shadow:0 0 0 1px rgba(255,60,172,.3),0 0 60px rgba(255,60,172,.2)}
+html.vice .sheet{background:#170a2d;color:var(--ink)}
+html.vice .spot small{color:var(--neon2)}
+html.vice footer{background:#0b0320}
+
+/* карта: ночная Леонида над ретро-сеткой */
+html.vice #map{background:#0c0420}
+html.vice .map-sticky{background:radial-gradient(ellipse at 50% 55%,#2c0f4c 0%,#170830 55%,#0c0420 100%)}
+html.vice .map-sticky::before{content:"";position:absolute;left:-40%;right:-40%;bottom:-6%;height:58%;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(255,60,172,.45) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(255,60,172,.45) 0 1px,transparent 1px 56px);
+  transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+html.vice .map-flat,html.vice .face-f{background-color:#140a30}
+html.vice .face-b{background:#221137 repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.03) 10px 11px)}
+html.vice .map-cover{background:linear-gradient(160deg,#ff3cac,#7d2ae8)}
+html.vice .pin-label{background:rgba(22,9,44,.84);color:#fff;box-shadow:0 0 0 1px rgba(255,60,172,.5),0 8px 24px rgba(0,0,0,.4),0 0 18px rgba(255,60,172,.3)}
+html.vice .pin-stem{background:linear-gradient(#ff8fd8,rgba(255,143,216,.2))}
+html.vice .pin-dot{box-shadow:0 0 0 3px #ff3cac,0 0 14px #ff3cac}
+html.vice .map-hint{background:rgba(22,9,44,.78);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,60,172,.38)}
+html.vice .mv{background:#0a061e}
+html.vice .mv-title,html.vice .mv-tools button{background:rgba(26,11,46,.82);color:#fdf0ff;box-shadow:0 0 0 1px rgba(255,60,172,.38),0 8px 30px rgba(0,0,0,.45)}
+
+@media (prefers-reduced-transparency:reduce){
+  html.vice .nav,html.vice .nav[data-theme="dark"]{background:#120726}
+  html.vice .btn-glass,html.vice .lock-box,html.vice .pin-label,html.vice .map-hint,html.vice .mv-title,html.vice .mv-tools button{background:#1d0e38}
+  html.vice .card-lock{background:rgba(18,7,38,.97)}
+}
+@media (prefers-contrast:more){
+  html.vice .btn-glass,html.vice .pin-label{background:#000;box-shadow:inset 0 0 0 1px #fff}
+}
+@media (prefers-reduced-motion:reduce){
+  html.vice body::after{display:none}
+}

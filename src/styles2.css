@@ -124,7 +124,7 @@
 .tilt-blur{position:absolute;left:0;right:0;z-index:5;height:24%;pointer-events:none;opacity:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .tilt-blur.top{top:0;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
 .tilt-blur.bot{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
-.map-hint{position:absolute;z-index:6;left:50%;bottom:28px;transform:translateX(-50%);height:36px;padding:0 16px;display:flex;align-items:center;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:0;white-space:nowrap;
+.map-hint{position:absolute;z-index:6;left:50%;bottom:28px;transform:translateX(-50%);height:40px;padding:0 4px 0 16px;gap:12px;display:flex;align-items:center;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:0;white-space:nowrap;
   background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);opacity:0;transition:opacity .4s}
 .spots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .spot{padding:20px;border-radius:var(--r-md);background:var(--bg2)}
@@ -212,14 +212,16 @@ footer nav a:hover{text-decoration:underline}
   .pin-label i{width:15px;height:15px}
   .pin-stem{height:var(--st,16px)}
   /* на телефоне метки разводятся, чтобы не перекрывать друг друга */
-  .pin[data-region=amb]{--ax:-12px;--ox:12px;--st:36px}
-  .pin[data-region=grass],.pin[data-region=keys]{--ax:calc(-100% + 12px);--ox:calc(100% - 12px)}
+  .pin[data-region=amb]{--ax:-12px;--ox:12px}
+  .pin[data-region=port],.pin[data-region=grass],.pin[data-region=keys]{--ax:calc(-100% + 12px);--ox:calc(100% - 12px)}
   .pin[data-region=vc]{--st:24px}
   .pin[data-region=amb] .pin-in{align-items:flex-start}
   .pin[data-region=amb] .pin-stem{margin-left:11px}.pin[data-region=amb] .pin-dot{margin-left:7px}
-  .pin[data-region=grass] .pin-in,.pin[data-region=keys] .pin-in{align-items:flex-end}
-  .pin[data-region=grass] .pin-stem,.pin[data-region=keys] .pin-stem{margin-right:11px}
-  .pin[data-region=grass] .pin-dot,.pin[data-region=keys] .pin-dot{margin-right:7px}
+  .pin[data-region=port] .pin-in,.pin[data-region=grass] .pin-in,.pin[data-region=keys] .pin-in{align-items:flex-end}
+  .pin[data-region=port] .pin-stem,.pin[data-region=grass] .pin-stem,.pin[data-region=keys] .pin-stem{margin-right:11px}
+  .pin[data-region=port] .pin-dot,.pin[data-region=grass] .pin-dot,.pin[data-region=keys] .pin-dot{margin-right:7px}
+  .map-hint{padding:0 4px}
+  .map-hint span{display:none}
 }
 /* Доступность */
 @media (prefers-reduced-motion:reduce){
@@ -261,3 +263,57 @@ html{scrollbar-gutter:stable}
 .sh-hero.has-photo{min-height:min(52vh,380px);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62)),var(--ph) 50% 22%/cover,linear-gradient(150deg,var(--a),var(--b))}
 .sh-hero.has-photo .ini{display:none}
 .face i.ph{background-size:cover;background-position:50% 25%;color:transparent}
+
+/* ---------- Переключатель темы ---------- */
+.nav-links{margin-left:auto}
+.theme-btn{display:flex;align-items:center;gap:8px;height:44px;margin-left:10px;font-size:13px;font-weight:600;letter-spacing:-.005em;-webkit-tap-highlight-color:transparent}
+.tb-track{position:relative;width:50px;height:30px;border-radius:999px;background:rgba(118,118,128,.2);transition:background-color .4s,box-shadow .4s}
+.tb-knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#ff9f0a;
+  box-shadow:0 3px 8px rgba(0,0,0,.16),0 1px 1px rgba(0,0,0,.08);transition:transform .55s cubic-bezier(.34,1.5,.64,1),background-color .4s,color .4s}
+.tb-knob svg{position:absolute;width:16px;height:16px;transition:opacity .3s,transform .55s var(--out)}
+.tb-palm{opacity:0;transform:rotate(-70deg) scale(.5)}
+.theme-btn:active .tb-knob{transform:scale(.9)}
+.tb-label{opacity:.75;transition:opacity .3s,color .4s}
+.theme-btn:hover .tb-label{opacity:1}
+@media (max-width:820px){.theme-btn{margin-left:auto;margin-right:2px}.tb-label{display:none}}
+/* смена темы: круг раскрывается от переключателя */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt-reveal .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes vt-reveal{from{clip-path:circle(0 at var(--vt-x,100%) var(--vt-y,0))}to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,100%) var(--vt-y,0))}}
+
+/* ---------- Кнопка «Открыть карту» и наклонённая карта ---------- */
+.mv-open{height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.005em;transition:transform .1s ease-out}
+.mv-open:active{transform:scale(.95)}
+.map-stage.tilted{cursor:zoom-in}
+
+/* ---------- Полноэкранная карта ---------- */
+html.mv-lock{overflow:hidden}
+.mv{position:fixed;top:0;bottom:0;left:0;width:100vw;z-index:1500;background:#1d77ae;opacity:0;transition:opacity .35s var(--out)}
+.mv[hidden]{display:none}
+.mv.on{opacity:1}
+.mv-port{position:absolute;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;transform:scale(.96);transition:transform .55s var(--out)}
+.mv.on .mv-port{transform:none}
+.mv-port:active{cursor:grabbing}
+.mv-map{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mv-map img{width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.mv-pins{position:absolute;inset:0;pointer-events:none}
+.mv-pin{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.mv-pin-in{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.mv-bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;pointer-events:none}
+.mv-title{pointer-events:auto;padding:9px 16px;border-radius:16px;background:rgba(255,255,255,.8);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.mv-title b{display:block;font-size:15px;letter-spacing:-.01em}
+.mv-title span{display:block;max-width:360px;font-size:11px;line-height:1.35;letter-spacing:0;color:var(--ink2)}
+.mv-tools{display:flex;gap:8px;pointer-events:auto}
+.mv-tools button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:500;background:rgba(255,255,255,.85);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 8px 24px rgba(0,0,0,.14);transition:transform .12s ease-out}
+.mv-tools button:active{transform:scale(.9)}
+.mv-tip{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:0;
+  white-space:nowrap;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;transition:opacity .5s}
+.mv-tip.gone{opacity:0}
+@media (max-width:560px){
+  .mv-title span{display:none}
+  .mv-tip{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 40px)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .mv-title,.mv-tools button{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+}

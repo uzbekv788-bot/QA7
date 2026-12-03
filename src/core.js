@@ -89,14 +89,15 @@ const Loader = (() => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#fbfbfd'; ctx.fillRect(0, 0, W, H);
+    const vice = document.documentElement.classList.contains('vice');
+    ctx.fillStyle = vice ? '#120726' : '#fbfbfd'; ctx.fillRect(0, 0, W, H);
     for (let i = 0; i < 6; i++) {
       const [x, y] = pos(i), a = i === 5 ? 1 : fade.x;
       if (a <= .01) continue;
       ctx.globalAlpha = a;
-      ctx.beginPath(); starPath(ctx, x, y, R, -Math.PI / 2); ctx.lineWidth = 2; ctx.strokeStyle = '#d2d2d7'; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.beginPath(); starPath(ctx, x, y, R, -Math.PI / 2); ctx.lineWidth = 2; ctx.strokeStyle = vice ? 'rgba(255,120,220,.35)' : '#d2d2d7'; ctx.lineJoin = 'round'; ctx.stroke();
       const f = fills[i].x;
-      if (f > .001) { ctx.beginPath(); starPath(ctx, x, y, R * clamp(f, 0, 1.2), -Math.PI / 2); ctx.fillStyle = '#1d1d1f'; ctx.fill(); }
+      if (f > .001) { ctx.beginPath(); starPath(ctx, x, y, R * clamp(f, 0, 1.2), -Math.PI / 2); ctx.fillStyle = vice ? ['#ff3cac', '#ff5f8f', '#ff7d63', '#ff9e3d', '#ffc23d', '#2de2e6'][i] : '#1d1d1f'; ctx.fill(); }
     }
     ctx.globalAlpha = 1;
     if (hole.x > 0) {

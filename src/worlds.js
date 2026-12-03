@@ -17,6 +17,7 @@ const Worlds = (() => {
     const el = document.createElement('div');
     el.className = 'world'; el.id = d.id; el.hidden = i > 1;
     el.setAttribute('role', 'group'); el.setAttribute('aria-label', d.label);
+    const tint = document.createElement('div'); tint.className = 'w-tint'; el.appendChild(tint);
     const veil = document.createElement('div'); veil.className = 'w-veil'; el.appendChild(veil);
     const copy = document.createElement('div'); copy.className = 'w-copy'; copy.innerHTML = d.copy;
     el.appendChild(copy);

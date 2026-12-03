@@ -13,6 +13,13 @@
       <a href="#characters">Персонажи</a>
       <a href="#map">Карта</a>
     </div>
+    <button class="theme-btn" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Атмосфера Вайс-Сити">
+      <span class="tb-track" aria-hidden="true"><span class="tb-knob">
+        <svg class="tb-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.1 5.1l1.8 1.8M17.1 17.1l1.8 1.8M5.1 18.9l1.8-1.8M17.1 6.9l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="tb-palm" viewBox="0 0 24 24"><path fill="currentColor" d="M11.3 10.6c1.1 3.6 1 7.4-.3 11.4h2c1.1-4.1 1.2-8 .2-11.7z"/><path fill="currentColor" d="M12.2 10.2C10.6 7 6.9 6.1 3 7.7c2.9-.1 5.3.8 6.9 2.6-2.9-.4-5.6.8-7.3 3.5 2.3-1.5 5.1-1.9 7.7-1.1.5-1 1.1-1.8 1.9-2.5zm.3.2c1.4-3.2 5-4.4 8.8-3.1-2.8.1-5.1 1.2-6.4 3.2 2.8-.8 5.8-.1 7.8 2.5-2.5-1.3-5.2-1.4-7.7-.3-.6-.9-1.5-1.7-2.5-2.3zM12 9.6c-.2-2.5 1-4.6 3.4-5.9-1.5 1.5-2.2 3.4-2 5.5z"/></svg>
+      </span></span>
+      <span class="tb-label">Vice City</span>
+    </button>
     <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
   </div>
 </nav>
@@ -137,7 +144,7 @@
         </div>
         <div class="tilt-blur top" id="blurTop"></div>
         <div class="tilt-blur bot" id="blurBot"></div>
-        <div class="map-hint" id="mapHint">Нажмите на метку, чтобы узнать о регионе</div>
+        <div class="map-hint" id="mapHint"><span>Нажмите на метку, чтобы узнать о регионе</span><button type="button" class="mv-open" id="mvOpen">Открыть карту в 4K</button></div>
       </div>
     </section>
 
@@ -164,11 +171,27 @@
     <div class="wrap">
       <nav aria-label="Разделы"><a href="#duo">Герои</a><a href="#story">Сюжет</a><a href="#characters">Персонажи</a><a href="#map">Карта</a><a href="#top">Наверх</a></nav>
       <div>
-        <p>Неофициальный фан-проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Grand Theft Auto, названия персонажей и мест принадлежат их правообладателям. Все иллюстрации и карта нарисованы для этого сайта.</p>
+        <p>Неофициальный фан-проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Grand Theft Auto, названия персонажей и мест принадлежат их правообладателям. Иллюстрации нарисованы для этого сайта; карта перерисована по фанатской карте сообщества (gta6map.io) и официальной карте штата.</p>
         <p>Пересказ составлен по открытым прохождениям, вышедшим после релиза игры 19 ноября 2026 года. Названия и порядок некоторых миссий в разных источниках расходятся. Спойлеры — строго до конца третьей главы.</p>
       </div>
     </div>
   </footer>
+</div>
+
+<div class="mv" id="mv" role="dialog" aria-modal="true" aria-label="Карта штата Леонида" hidden>
+  <div class="mv-port" id="mvPort">
+    <div class="mv-map" id="mvMap"><img id="mvImg" alt="Карта штата Леонида: округа, города, дороги и острова" draggable="false" decoding="async"></div>
+    <div class="mv-pins" id="mvPins"></div>
+  </div>
+  <div class="mv-bar">
+    <div class="mv-title"><b>Штат Леонида</b><span>Карта перерисована в 4K по фанатской карте сообщества и официальной карте штата</span></div>
+    <div class="mv-tools">
+      <button type="button" id="mvOut" aria-label="Отдалить">−</button>
+      <button type="button" id="mvIn" aria-label="Приблизить">+</button>
+      <button type="button" id="mvX" aria-label="Закрыть карту">✕</button>
+    </div>
+  </div>
+  <div class="mv-tip" id="mvTip">Тяните, чтобы двигать · колесо, щипок или двойное касание — масштаб</div>
 </div>
 
 <div class="sheet-root" id="sheetRoot" aria-hidden="true">

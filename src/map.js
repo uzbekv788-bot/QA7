@@ -1,7 +1,8 @@
 /* =========================================================
    Карта: 12 панелей бумаги (4 × 3) раскладываются при прокрутке.
    A — разворот колонок, B — разворот рядов, C — наклон в «макет»
-   с тилт-шифт размытием и метками регионов.
+   с тилт-шифт размытием и метками регионов. Нажатие открывает
+   полноэкранную карту в 4K (viewer.js).
    ========================================================= */
 const MapView = (() => {
   const sec = $('#map'), sticky = $('#mapSticky'), copy = $('#mapCopy'), stage = $('#mapStage'), tilt = $('#mapTilt'), shift = $('#mapShift'),
@@ -89,7 +90,7 @@ const MapView = (() => {
     cover.style.transform = `translateZ(${(16 + 40 * A).toFixed(1)}px)`;
     cover.style.visibility = A > .15 ? 'hidden' : '';
     /* наклон в макет */
-    const pack = 1 - A, s = (1 + .45 * pack) * (1 + (narrow ? -.04 : .3) * C);
+    const pack = 1 - A, s = (1 + .45 * pack) * (1 + .3 * C);
     const T = narrow ? 36 : 50, rx = 14 * pack + T * C - oy.x * 4 * C, rz = -7 * pack + ox.x * 3 * C;
     tilt.style.transform = `translateY(${(-(narrow ? copyH * .5 + H * .07 : copyH * .6) * C).toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
     tilt.style.setProperty('--tilt', (T * C - oy.x * 4 * C).toFixed(2) + 'deg');
@@ -97,6 +98,8 @@ const MapView = (() => {
     copy.style.opacity = (1 - sstep(.1, .7, C)).toFixed(3);
     copy.style.transform = `translateY(${(-24 * sstep(.1, .7, C)).toFixed(1)}px)`;
     hintEl.style.opacity = C > .95 ? '1' : '0';
+    hintEl.style.pointerEvents = C > .95 ? 'auto' : 'none';
+    stage.classList.toggle('tilted', C > .6);
     showPins(C > .6);
   }
 
@@ -105,7 +108,12 @@ const MapView = (() => {
   addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
   Frame.add(render);
   /* текстура рельефа готовится в фоне и не задерживает загрузку */
-  const startTexture = () => mapTexture().then(url => { stage.style.setProperty('--map-img', `url("${url}")`); stage.classList.add('ready'); }, e => console.error(e));
+  const setTexture = t => MapImg.get(t).then(url => { if (t !== Theme.current) return; stage.style.setProperty('--map-img', `url("${url}")`); stage.classList.add('ready'); }, e => console.error(e));
+  const startTexture = () => setTexture(Theme.current);
+  Theme.on(setTexture);
+  /* карта целиком: кнопка в подсказке или нажатие на разложенную карту */
+  $('#mvOpen').addEventListener('click', () => Viewer.open());
+  stage.addEventListener('click', e => { if (stage.classList.contains('tilted') && !e.target.closest('.pin')) Viewer.open(); });
   if ('requestIdleCallback' in window) requestIdleCallback(startTexture, {timeout: 1200}); else setTimeout(startTexture, 300);
   return {layout, render};
 })();
