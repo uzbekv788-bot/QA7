@@ -12,6 +12,7 @@
       <a href="#story">Сюжет</a>
       <a href="#characters">Персонажи</a>
       <a href="#map">Карта</a>
+      <a href="#shots">Кадры</a>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Атмосфера Вайс-Сити">
       <span class="tb-track" aria-hidden="true"><span class="tb-knob">
@@ -165,17 +166,38 @@
         </div>
       </div>
     </section>
+
+    <section class="sec sec-alt" id="shots">
+      <div class="wrap">
+        <span class="eyebrow reveal">Кадры из игры</span>
+        <h2 class="h2 reveal">Леонида в кадре.</h2>
+        <p class="lead reveal shots-lead">Официальные скриншоты Rockstar Games — места первых трёх глав и их обитатели. Нажмите на кадр, чтобы открыть его на весь экран.</p>
+        <div class="shot-bar reveal">
+          <div class="filters" id="shotTabs"></div>
+          <div class="shot-arrows"><button type="button" id="shotPrev" aria-label="Предыдущие кадры">‹</button><button type="button" id="shotNext" aria-label="Следующие кадры">›</button></div>
+        </div>
+      </div>
+      <div class="shot-rail" id="shotRail" tabindex="0" aria-label="Кадры из игры"></div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
       <nav aria-label="Разделы"><a href="#duo">Герои</a><a href="#story">Сюжет</a><a href="#characters">Персонажи</a><a href="#map">Карта</a><a href="#top">Наверх</a></nav>
       <div>
-        <p>Неофициальный фан-проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Grand Theft Auto, названия персонажей и мест принадлежат их правообладателям. Карта Леониды и портреты персонажей — официальные материалы Rockstar Games (rockstargames.com/VI), © Rockstar Games; остальные иллюстрации нарисованы для этого сайта.</p>
+        <p>Неофициальный фан-проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Grand Theft Auto, названия персонажей и мест принадлежат их правообладателям. Карта Леониды, портреты персонажей и кадры из игры — официальные материалы Rockstar Games (rockstargames.com/VI), © Rockstar Games; остальные иллюстрации нарисованы для этого сайта.</p>
         <p>Пересказ составлен по открытым прохождениям, вышедшим после релиза игры 19 ноября 2026 года. Названия и порядок некоторых миссий в разных источниках расходятся. Спойлеры — строго до конца третьей главы.</p>
       </div>
     </div>
   </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Кадр из игры" hidden>
+  <div class="lb-stage"><img id="lbImg" alt="Кадр из GTA VI"></div>
+  <div class="lb-cap" id="lbCap"></div>
+  <button type="button" class="lb-btn lb-x" id="lbX" aria-label="Закрыть кадр">✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий кадр">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующий кадр">›</button>
 </div>
 
 <div class="mv" id="mv" role="dialog" aria-modal="true" aria-label="Карта штата Леонида" hidden>

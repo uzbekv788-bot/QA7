@@ -8,6 +8,7 @@ const picURL = {};
 const pic = (set, id, k) => set[id] ? (picURL[k + id] || (picURL[k + id] = b64url(set[id], 'image/jpeg'))) : '';
 const photo = id => pic(PHOTOS, id, 'p');
 const face = id => pic(FACES, id, 'f') || photo(id);
+const cover = id => pic(HEROES, id, 'h') || photo(id);
 const faceIcon = c => face(c.id) ? `<i class="ph" aria-hidden="true" style="background-image:url('${face(c.id)}')">${c.ini}</i>` : `<i aria-hidden="true">${c.ini}</i>`;
 let progress = 3;
 try { const v = localStorage.getItem('vs_progress'); if (v !== null && /^[0-3]$/.test(v)) progress = +v; } catch (_) {}
@@ -124,27 +125,32 @@ function dossier(c){
   const vis = chs.filter(n => n <= progress), hidden = chs.length - vis.length;
   const tl = vis.map(n => `<li><b>Гл. ${roman[n]}</b><span>${c.story[n]}</span></li>`).join('') +
     (hidden ? `<li class="hid">Ещё ${hidden} ${plural(hidden, 'глава скрыта', 'главы скрыты', 'глав скрыто')} защитой от спойлеров</li>` : '');
-  return `<div class="sh-hero${photo(c.id) ? ' has-photo' : ''}" style="--a:${c.c[0]};--b:${c.c[1]}${photo(c.id) ? `;--ph:url('${photo(c.id)}')` : ''}"><span class="ini" aria-hidden="true">${c.ini}</span>
+  return `<div class="sh-hero${cover(c.id) ? ' has-photo' : ''}" style="--a:${c.c[0]};--b:${c.c[1]}${cover(c.id) ? `;--ph:url('${cover(c.id)}')` : ''}"><span class="ini" aria-hidden="true">${c.ini}</span>
       <div class="sh-role">${c.role} · с главы ${roman[c.ch]}</div><h2 class="sh-name" id="shName">${c.name}</h2><div class="sh-en">${c.en}</div></div>
     <div class="sh-body" style="--a:${c.c[0]};--b:${c.c[1]}">
       ${c.dossier ? `<div class="sh-quote"><small>Из досье</small>${c.dossier}</div>` : ''}
       <div class="sh-sec">Биография</div>${c.bio.map(p => `<p>${p}</p>`).join('')}
+      ${Shots.strip(c.id)}
       <div class="sh-sec">Роль в сюжете</div><ul class="sh-tl">${tl || '<li class="hid">Скрыто защитой от спойлеров</li>'}</ul>
       <div class="sh-sec">Факты</div><div class="sh-facts">${c.facts.map(([k, v]) => `<div><small>${k}</small><span>${v}</span></div>`).join('')}</div>
     </div>`;
 }
 const UI = {
-  openChar(id, from){ const c = byId[id]; if (c) Sheet.open(dossier(c), from); },
+  progress: () => progress,
+  openChar(id, from){ const c = byId[id]; if (c) { Sheet.open(dossier(c), from); Shots.hydrate($('#sheet')); } },
   openRegion(id, from){
     const g = REGIONS.find(r => r.id === id); if (!g) return;
     const who = CH.filter(c => c.ch <= progress && ({vc: [3], keys: [1], grass: [1], port: [2]}[id] || []).includes(c.ch)).slice(0, 8);
-    Sheet.open(`<div class="sh-hero" style="--a:${g.c[0]};--b:${g.c[1]}"><span class="ini" aria-hidden="true">${g.name[0]}</span>
+    const shot0 = (SHOT_PICK[id] || [])[0], ph = shot0 ? Shots.url(shot0) : '';
+    Sheet.open(`<div class="sh-hero${ph ? ' has-photo' : ''}" style="--a:${g.c[0]};--b:${g.c[1]}${ph ? `;--ph:url('${ph}')` : ''}"><span class="ini" aria-hidden="true">${g.name[0]}</span>
         <div class="sh-role">Регион · ${g.ch}</div><h2 class="sh-name" id="shName">${g.name}</h2><div class="sh-en">${g.en}</div></div>
       <div class="sh-body" style="--a:${g.c[0]};--b:${g.c[1]}">
         <div class="sh-quote">${g.text}</div>
         ${g.spots.length ? `<div class="sh-sec">Важные места</div><ul class="sh-tl">${g.spots.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ul>` : ''}
+        ${Shots.strip(id)}
         ${who.length ? `<div class="sh-sec">Кого здесь встретить</div><div class="faces">${who.map(c => `<button class="face" type="button" data-open="${c.id}" style="--a:${c.c[0]};--b:${c.c[1]}">${faceIcon(c)}${c.name}</button>`).join('')}</div>` : ''}
       </div>`, from);
+    Shots.hydrate($('#sheet'));
   }
 };
 
@@ -167,6 +173,7 @@ segBtns.forEach(b => b.addEventListener('click', () => {
   try { localStorage.setItem('vs_progress', String(progress)); } catch (_) {}
   $$('.chapter, .card').forEach(x => delete x.dataset.peek);
   applyShield(); placeThumb(true);
+  if (Shots.Rail.isHeroes()) Shots.Rail.render();
 }));
 $$('[data-peek]').forEach(btn => btn.addEventListener('click', () => { btn.closest('.chapter').dataset.peek = '1'; applyShield(); }));
 applyShield();

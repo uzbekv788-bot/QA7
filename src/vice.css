@@ -102,6 +102,13 @@ html.vice .map-hint{background:rgba(22,9,44,.78);color:#fff;box-shadow:inset 0 0
 html.vice .mv{background:#1f0758}
 html.vice .mv-title,html.vice .mv-tools button{background:rgba(26,11,46,.82);color:#fdf0ff;box-shadow:0 0 0 1px rgba(255,60,172,.38),0 8px 30px rgba(0,0,0,.45)}
 
+/* кадры из игры */
+html.vice .shot-arrows button{background:#2a1548;color:var(--ink)}
+html.vice .shot{background:#1d0e38;box-shadow:0 0 0 1px rgba(255,60,172,.18)}
+html.vice .shot:hover{box-shadow:0 0 0 1px rgba(255,60,172,.6),0 0 30px rgba(255,60,172,.3)}
+html.vice .lb{background:rgba(12,4,32,.94)}
+html.vice .lb-stage img{box-shadow:0 0 0 1px rgba(255,60,172,.35),0 30px 90px rgba(255,60,172,.25)}
+
 @media (prefers-reduced-transparency:reduce){
   html.vice .nav,html.vice .nav[data-theme="dark"]{background:#120726}
   html.vice .btn-glass,html.vice .lock-box,html.vice .pin-label,html.vice .map-hint,html.vice .mv-title,html.vice .mv-tools button{background:#1d0e38}

@@ -16,9 +16,16 @@ b64 = lambda f: base64.b64encode(Path(f).read_bytes()).decode()
 def pics(d):
     return {f.stem: b64(f) for f in sorted(d.iterdir()) if f.suffix.lower() in ('.jpg', '.jpeg')} if d.is_dir() else {}
 photo_dir = ROOT / 'img' / 'characters'
-photos, faces = pics(photo_dir), pics(photo_dir / 'face')
-js = ('const PHOTOS = ' + json.dumps(photos) + ';\nconst FACES = ' + json.dumps(faces) + ';\n'
-      + '\n'.join(read(n) for n in ['characters.js', 'data.js', 'art.js', 'core.js', 'theme.js', 'worlds.js', 'mapgen.js', 'map.js', 'viewer.js', 'ui.js']))
+photos, faces, heroes = pics(photo_dir), pics(photo_dir / 'face'), pics(photo_dir / 'hero')
+# Кадры из игры (официальные скриншоты Rockstar Games, img/shots/): какие кадры к какому герою и региону — pick.json
+shot_dir = ROOT / 'img' / 'shots'
+shot_pick = json.loads((shot_dir / 'pick.json').read_text(encoding='utf-8'))
+shot_pick = {k: [n.lower() for n in v] for k, v in shot_pick.items()}
+shots = {f.stem: b64(f) for f in sorted(shot_dir.glob('*.webp'))}
+assert all(n in shots for v in shot_pick.values() for n in v), 'нет файла кадра'
+js = ('const PHOTOS = ' + json.dumps(photos) + ';\nconst FACES = ' + json.dumps(faces) + ';\nconst HEROES = ' + json.dumps(heroes)
+      + ';\nconst SHOT_PICK = ' + json.dumps(shot_pick) + ';\n'
+      + '\n'.join(read(n) for n in ['characters.js', 'data.js', 'art.js', 'core.js', 'theme.js', 'worlds.js', 'mapgen.js', 'map.js', 'viewer.js', 'shots.js', 'ui.js']))
 
 # Официальная карта Леониды (Rockstar Games): малая текстура для складной карты
 # и 4K (3840×5356) для полноэкранного просмотра, в дневном и ночном вариантах.
@@ -26,6 +33,7 @@ js = ('const PHOTOS = ' + json.dumps(photos) + ';\nconst FACES = ' + json.dumps(
 maps = '\n'.join(
     f'<script type="text/plain" id="{el}">{b64(SRC / f)}</script>'
     for el, f in (('mapLightS', 'map-light-s.webp'), ('mapViceS', 'map-vice-s.webp'), ('mapLight', 'map-light.webp'), ('mapVice', 'map-vice.webp')))
+maps += '\n<script type="application/json" id="shotData">' + json.dumps(shots) + '</script>'
 
 html = f'''<!DOCTYPE html>
 <html lang="ru">
